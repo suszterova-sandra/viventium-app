@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Load csv/*.csv into MotherDuck database `viventium` (schema main).
+"""Load csv/*.csv into MotherDuck database `pc_insurance` (schema main).
 
     pip install duckdb==1.5.6          # MotherDuck does not support duckdb 2.x yet
     export motherduck_token=...         # or MOTHERDUCK_TOKEN
-    python3 load_motherduck.py [--db viventium]
+    python3 load_motherduck.py [--db pc_insurance]
 
 Tables are created from ddl/postgresql.sql types (NOT NULL + PK), then filled from the CSVs.
 """
@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--db", default="viventium")
+    ap.add_argument("--db", default="pc_insurance")
     ap.add_argument("--local", help="load into a local DuckDB file instead of MotherDuck (for testing)")
     args = ap.parse_args()
 

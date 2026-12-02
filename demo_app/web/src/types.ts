@@ -1,4 +1,4 @@
-/** "admin" for the Viventium internal admin, otherwise the GoodData user id (tenancy/personas.csv). */
+/** "admin" for the Exzeo Data & Analytics persona, otherwise the GoodData user id (demo_app/personas.csv). */
 export type PersonaId = string;
 
 export type TierKey = "admin" | "ai" | "analytics" | "base";
@@ -15,12 +15,12 @@ export interface Persona {
   /** the workspace the user works in (the parent for the admin) */
   workspace: string;
   client: string;
-  /** "AI tier" | "Analytics tier" | "Base shard" | "Internal" */
+  /** "Exzeo · Data & Analytics" | "Exzeo · Customer Success" | "View + AI" | "Analyze + AI" (tierKey admin | ai | base) */
   tier: string;
   tierKey: TierKey;
   /** data products the user is entitled to, in order; the first one drives the home page and the report */
   products: string[];
-  /** location names, or "All N locations" */
+  /** markets the client runs campaigns in */
   locations: string[];
   permissions: string[];
   available: boolean;
@@ -37,9 +37,9 @@ export interface Theme {
   palette: Palette;
   logo: string | null;
   cover: string | null;
-  /** Highlight colour of the brand (theme header activeColor): Viventium purple, client colours, ... */
+  /** Highlight colour of the brand (theme header activeColor): Exzeo green, carrier colours, ... */
   accent?: string | null;
-  /** Theme top bar colours; a dark one also paints the admin's sidebar (Viventium) */
+  /** Theme top bar colours; a dark one also paints the internal personas' sidebar (Exzeo) */
   header?: { backgroundColor?: string; color?: string; activeColor?: string } | null;
 }
 

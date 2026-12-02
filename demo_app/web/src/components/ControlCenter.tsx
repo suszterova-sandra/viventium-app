@@ -5,46 +5,37 @@ import { Icon, type IconName } from "../icons";
 import { logoTile, themeVars } from "../theme";
 import type { OverviewWorkspace, Persona, TierKey } from "../types";
 
-/** client_id (workspace data filter value) -> name, as in tenancy/tenant_mapping.csv */
+/** client_id (workspace data filter value) -> name */
 const CLIENT_NAMES: Record<string, string> = {
-  riverstone: "Riverstone Health Partners",
-  hearthside: "HearthSide Home Care",
-  maplehollow: "Maple Hollow Senior Living",
-  willowbend: "Willowbend Home Health & Hospice",
-  littleoak: "Little Oak Behavioral Health",
+  gulfstream: "Gulfstream Home",
+  brightwater: "Brightwater",
+  harborview: "Harborview",
 };
 const clientName = (id: string) => CLIENT_NAMES[id] || id;
 
 const TIERS: { key: Exclude<TierKey, "admin">; title: string; what: string; isolation: string; can: string }[] = [
   {
     key: "ai",
-    title: "AI tier",
-    what: "Dedicated workspace per client. Self-service plus the AI Assistant and AI agents.",
-    isolation: "Workspace data filter = this client only",
-    can: "ANALYZE / VIEW + AI Assistant, per user",
-  },
-  {
-    key: "analytics",
-    title: "Analytics tier",
-    what: "Dedicated workspace per client. Users build their own reports and dashboards, no AI.",
-    isolation: "Workspace data filter = this client only",
-    can: "ANALYZE, EXPORT",
+    title: "Analyze + AI",
+    what: "Self-service tier (premium carriers): Exzeo's standard dashboards in the carrier's theme, plus Analytical Designer, own dashboards and AI-built visualizations.",
+    isolation: "Workspace data filter = this carrier only",
+    can: "ANALYZE + AI Assistant",
   },
   {
     key: "base",
-    title: "Base shard",
-    what: "One shared workspace for many small clients. Ready-made dashboards, view only.",
-    isolation: "Workspace data filter = the shard's clients (backstop) + a client data filter per user group",
-    can: "VIEW only",
+    title: "View + AI",
+    what: "Carrier executives: Exzeo's standard dashboards plus anything built only for them, in the carrier's theme; ask the AI Assistant, set alerts and scheduled PDFs. Nothing is saved.",
+    isolation: "Workspace data filter = this carrier only",
+    can: "VIEW + AI Assistant",
   },
 ];
 
 const LAYERS: { icon: IconName; title: string; question: string; how: string; example: string }[] = [
-  { icon: "shield", title: "Client", question: "Whose data?", how: "Workspace data filter (dedicated) · user group + data filter (shard)", example: "Ken sees only Maple Hollow, although 3 clients share his workspace" },
-  { icon: "pin", title: "Location", question: "Which facilities?", how: "User data filter per user", example: "Marcus: Brooklyn only · Paula: all 4 facilities" },
-  { icon: "dashboard", title: "Product × role", question: "Which dashboards?", how: "Data-product user groups, granted once on the template, inherited", example: "A recruiter gets Applicant Tracking + Onboarding, nothing else" },
-  { icon: "lock", title: "Sensitive fields", question: "Which columns?", how: "Column-level permission", example: "Hourly rate and salary only for payroll roles" },
-  { icon: "sparkles", title: "Tier", question: "What can they do?", how: "Workspace permissions VIEW / ANALYZE / AI", example: "AI only in the AI tier; Analyze locked for view-only users" },
+  { icon: "shield", title: "Carrier", question: "Whose data?", how: "Workspace data filter on client_id, one carrier workspace each", example: "Rachel sees only Brightwater; Jordan (Customer Success) sees every carrier" },
+  { icon: "dashboard", title: "Standard + client-only", question: "Which dashboards?", how: "Six standard dashboards built once in the Exzeo template and inherited; client-only templates live in the carrier's own workspace", example: "Brightwater alone has Service Capacity & SLA Recovery, until it is promoted to all" },
+  { icon: "sparkles", title: "Permissions", question: "What can they do?", how: "Groups per persona: VIEW + AI for carriers, ANALYZE for Customer Success, MANAGE for the Data team", example: "Rachel asks the AI but cannot save; Jordan builds ad hoc dashboards" },
+  { icon: "tag", title: "AI memory & knowledge", question: "What does 'loss ratio' mean?", how: "AI memory and a knowledge guide set once on the template, plus per-carrier context", example: "Loss ratio = incurred / earned, always split CAT vs non-CAT" },
+  { icon: "lock", title: "White-label", question: "Whose brand?", how: "Theme and colour palette per carrier workspace", example: "Each carrier sees its own colours" },
 ];
 
 const has = (perms: string[], ...want: string[]) => perms.includes("MANAGE") || want.some((w) => perms.includes(w));
@@ -80,9 +71,9 @@ function WsCard({ w, isParent, users }: { w: OverviewWorkspace; isParent?: boole
           <code>{w.id.length > 20 ? "parent" : w.id}</code> · {w.dashboards.length} dashboards {isParent ? "authored here" : "inherited"}
         </div>
         <dl className="kv">
-          <dt>{isParent ? "Data" : clients.length > 1 ? "Clients" : "Client"}</dt>
+          <dt>{isParent ? "Data" : "Data scope"}</dt>
           <dd>
-            {isParent ? <span className="tchip">All clients, unfiltered</span> : clients.map((c) => <span key={c} className="tchip">{clientName(c)}</span>)}
+            {isParent ? <span className="tchip">All brands, unfiltered</span> : clients.map((c) => <span key={c} className="tchip">{clientName(c)}</span>)}
           </dd>
           <dt>Users</dt>
           <dd className="people">
@@ -93,7 +84,7 @@ function WsCard({ w, isParent, users }: { w: OverviewWorkspace; isParent?: boole
                 </span>
               ))
             ) : (
-              <span className="tchip">{isParent ? "Viventium admins" : "—"}</span>
+              <span className="tchip">{isParent ? "FranConnect team" : "—"}</span>
             )}
           </dd>
         </dl>
@@ -105,7 +96,9 @@ function WsCard({ w, isParent, users }: { w: OverviewWorkspace; isParent?: boole
 export function ControlCenter() {
   const { overview: o, personas, personaWsPerms, groupName, switchPersona, toast } = useApp();
   const parent = o.workspaces.find((w) => w.isParent);
-  const users = personas.filter((p) => p.id !== "admin");
+  // Exzeo's internal personas (Data & Analytics, Customer Success) work across carriers; carrier users sit in one workspace
+  const users = personas.filter((p) => p.client !== "Exzeo");
+  const team = personas.filter((p) => p.client === "Exzeo");
   const usersIn = (wsId: string) => users.filter((p) => p.workspace === wsId);
   const tierOf = (w: OverviewWorkspace) => usersIn(w.id)[0]?.tierKey;
   const children = o.workspaces.filter((w) => !w.isParent).sort((a, b) => a.name.localeCompare(b.name));
@@ -120,30 +113,31 @@ export function ControlCenter() {
     <div className="page cc">
       <section className="cc-hero">
         <div>
-          <div className="chip glass" style={{ marginBottom: 10 }}>Viventium internal · admin view</div>
-          <h1>One template, three tiers</h1>
+          <div className="chip glass" style={{ marginBottom: 10 }}>Exzeo · Data & Analytics view</div>
+          <h1>One template, every carrier</h1>
           <p>
-            The data model, 11 data-product dashboards and reports are built once in the template and inherited by every client workspace. The tier decides
-            whether a client gets its own workspace or shares one; data filters and permissions decide what each user sees.
+            One semantic layer over platform and embedded-services data, one metric store, the standard dashboards and the AI context are built once in the
+            Exzeo template and inherited by every carrier workspace. Client-only templates sit in one carrier's workspace until they are promoted; data filters
+            and permissions decide what each persona sees and can do.
           </p>
         </div>
         <div className="stats">
-          <div className="stat"><b>3</b><span>tiers</span></div>
-          <div className="stat"><b>{children.length - unused.length}</b><span>client workspaces</span></div>
-          <div className="stat"><b>{Object.keys(CLIENT_NAMES).length}</b><span>clients</span></div>
+          <div className="stat"><b>{parent?.dashboards.length ?? 0}</b><span>standard dashboards</span></div>
+          <div className="stat"><b>{children.length}</b><span>carrier workspaces</span></div>
+          <div className="stat"><b>{Object.keys(o.themes).length}</b><span>white-label themes</span></div>
           <div className="stat"><b>{users.length}</b><span>demo users</span></div>
         </div>
       </section>
 
       <div className="section-title">
-        <h2>1 · Workspaces by tier</h2>
+        <h2>1 · Carrier workspaces by access</h2>
         <span className="muted small">Click a workspace to open it as admin. Switch user at the top to see it as that user.</span>
       </div>
       <div className="cc-template">
-        {parent && <WsCard w={parent} isParent users={[]} />}
+        {parent && <WsCard w={parent} isParent users={team} />}
         <div className="cc-template-note">
           <b>Template (parent workspace)</b>
-          <p>Shared data model, metrics, 11 dashboards (one per data product) and publisher reports. Viventium staff only; no client data filter.</p>
+          <p>Shared data model, 78 metrics, the standard dashboards and AI context. Exzeo internal only: the Data & Analytics team manages it, Customer Success views all carriers side by side.</p>
         </div>
       </div>
       <div className="cc-lanes">
@@ -169,13 +163,21 @@ export function ControlCenter() {
         })}
       </div>
       {unused.length > 0 && (
-        <p className="muted small" style={{ margin: "10px 2px 0" }}>
-          Not used in this demo: {unused.map((w) => w.name).join(", ")} (earlier one-workspace-per-client setup).
-        </p>
+        <div className="cc-lanes" style={{ marginTop: 14 }}>
+          <div className="cc-lane analytics">
+            <div className="cc-lane-h">
+              <span className="tier-badge analytics">Standard + custom</span>
+              <p>Carriers without a demo user: the standard set with their own data. Open as admin to show them.</p>
+            </div>
+            {unused.map((w) => (
+              <WsCard key={w.id} w={w} users={[]} />
+            ))}
+          </div>
+        </div>
       )}
 
       <div className="section-title">
-        <h2>2 · Five access layers</h2>
+        <h2>2 · Five layers</h2>
         <span className="muted small">Every workspace uses the same layers. All are enforced by GoodData, not by this app.</span>
       </div>
       <div className="cc-layers">
@@ -201,19 +203,18 @@ export function ControlCenter() {
             <tr>
               <th>User</th>
               <th>Workspace</th>
-              <th>Client data</th>
-              <th>Locations</th>
-              <th>Data products (dashboards)</th>
+              <th>Carrier data</th>
+              <th>Standard dashboards</th>
               <th className="c">Build own</th>
               <th className="c">AI</th>
-              <th className="c">Pay rates</th>
+              <th className="c">Export</th>
               <th />
             </tr>
           </thead>
           <tbody>
-            {TIERS.flatMap((tier) => users.filter((p) => p.tierKey === tier.key)).map((p) => {
+            {[...team, ...TIERS.flatMap((tier) => users.filter((p) => p.tierKey === tier.key))].map((p) => {
               const perms = permsOf(p);
-              const shard = p.tierKey === "base";
+              const internal = p.client === "Exzeo";
               return (
                 <tr key={p.id}>
                   <td>
@@ -227,13 +228,12 @@ export function ControlCenter() {
                   </td>
                   <td>
                     <span className={`tier-badge ${p.tierKey}`}>{p.tier}</span>
-                    <small className="cc-sub"><code>{p.workspace}</code></small>
+                    <small className="cc-sub">{p.client === "Exzeo" && p.id !== "admin" ? "template (view) + every carrier workspace (analyze)" : <code>{p.workspace}</code>}</small>
                   </td>
                   <td>
                     <b>{p.client}</b>
-                    <small className="cc-sub">{shard ? "only this client, in a shared workspace" : "whole workspace"}</small>
+                    <small className="cc-sub">{internal ? "all carriers" : "own carrier workspace only"}</small>
                   </td>
-                  <td>{p.locations.join(", ")}</td>
                   <td>
                     <div className="cc-products">
                       {p.products.map((x) => (
@@ -243,7 +243,7 @@ export function ControlCenter() {
                   </td>
                   <td className="c"><Check on={has(perms, "ANALYZE")} label="ANALYZE" /></td>
                   <td className="c"><Check on={has(perms, "USE_AI_ASSISTANT")} label="USE_AI_ASSISTANT" /></td>
-                  <td className="c"><Check on={p.products.includes("Payroll")} label="column-level permission" /></td>
+                  <td className="c"><Check on={has(perms, "EXPORT")} label="EXPORT" /></td>
                   <td>
                     <button
                       className="btn"
@@ -262,7 +262,7 @@ export function ControlCenter() {
 
       <div className="section-title">
         <h2>4 · AI agents</h2>
-        <span className="muted small">Configured once in AI Hub and assigned to user groups: only the AI-tier client (and Viventium admins) can use them.</span>
+        <span className="muted small">Configured once in AI Hub and assigned to user groups: every carrier user in the group (and Exzeo Customer Success and Data teams) can use them.</span>
       </div>
       <div className="card">
         <table className="matrix">

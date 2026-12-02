@@ -1,13 +1,14 @@
-"""Viventium demo app: localhost shell around the Viventium workspaces (parent + client tiers).
+"""Exzeo demo app: localhost shell around the P&C insurance workspaces (Exzeo template + one workspace per carrier).
 
     python3 demo_app/server.py            # backend on :8765
     cd demo_app/web && npm run dev        # React UI on http://localhost:5173 (proxies /gd and /app here)
 
 - /gd/<path>        proxy to GoodData, authenticated as the persona in the X-Persona header,
                     so every list, permission check and AI chat runs with that user's own access.
-- /app/personas     who can be impersonated (admin from ../.env; users from ../tenancy/personas.csv, tokens in .tokens.json)
+- /app/personas     who can be impersonated (demo_app/personas.csv; API tokens in .tokens.json)
 - /app/token        token handed to embedded iframes via the setApiToken postMessage handshake
-- /app/overview     admin-only facts for the Control Center (hierarchy, themes, WDFs, access, agents)
+- /app/overview     admin-only facts for the Control Center (hierarchy, themes, WDFs, access, agents), read with the
+                    organization admin token from ../.env (server side only, never sent to the browser)
 
 Binds to 127.0.0.1 only: the tokens it hands out are real.
 """
@@ -30,8 +31,8 @@ ROOT = HERE.parent
 STATIC = HERE / "web" / "dist"  # React build (npm run build); in dev, Vite serves the UI on :5173
 HOST = "sandrasuszterova.demo.cloud.gooddata.com"
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
-PARENT_WS = "a60f79ad0a99473fafe4d043228d5bd7"
-REPORT_ID = "dp_payroll_report"  # default; the app opens the report of the persona's first data product
+PARENT_WS = "pc_insurance"  # P&C Insurance Analytics (Exzeo template)
+REPORT_ID = ""  # no AI Publisher report in this demo
 
 
 def _env():
@@ -43,12 +44,12 @@ def _env():
     return env
 
 
-ADMIN_TOKEN = _env()["GOODDATA_API_TOKEN"]
-
-# every data product, in the order the admin's home page uses them (dated, cross-product KPIs first)
-ALL_PRODUCTS = ["Payroll", "HR", "Scheduling", "Applicant Tracking", "Time & Attendance", "Benefits", "ACA Compliance",
-                "On-Demand Pay", "Onboarding", "LMS", "Exclusion Monitoring"]
-TIERS = {"AI": ("AI tier", "ai"), "Analytics": ("Analytics tier", "analytics"), "Base": ("Base shard", "base")}
+ADMIN_TOKEN = _env()["GOODDATA_API_TOKEN"]  # organization admin: only for the Control Center overview, server side
+# the standard dashboards every carrier inherits from the Exzeo template, in home-page order (web/src/products.ts)
+PRODUCTS = ["Executive Command Center", "Underwriting & Policy", "Claims & Catastrophe", "Service Center & SLAs",
+            "Agency Network & Appointments", "Billing & Compliance"]
+CLIENTS = {"brightwater": "Brightwater", "gulfstream": "Gulfstream Home", "harborview": "Harborview"}
+TIER = {"VIEW": ("View + AI", "base"), "ANALYZE": ("Analyze + AI", "ai")}
 
 
 def _csv(path):
@@ -57,26 +58,23 @@ def _csv(path):
 
 
 def _personas():
-    tenants = {r["client_id"]: r for r in _csv(ROOT / "tenancy" / "tenant_mapping.csv")}
-    locations = {r["location_id"]: f'{r["city"]}, {r["state"]}' for r in _csv(ROOT / "demo_data" / "csv" / "locations.csv")}
-    out = [{"id": "admin", "userId": "sandra.suszterova", "name": "Sandra Suszterova", "initials": "SS",
-            "role": "Viventium internal admin", "tagline": "Manages the Viventium template, client tiers, themes and AI agents",
-            "workspace": PARENT_WS, "client": "Viventium", "tier": "Internal", "tierKey": "admin",
-            "products": ALL_PRODUCTS, "locations": ["All clients"], "permissions": ["MANAGE"]}]
-    for r in _csv(ROOT / "tenancy" / "personas.csv"):
-        t = tenants.get(r["client_id"], {})
-        tier, tier_key = TIERS.get(t.get("tier", ""), ("Base shard", "base"))
-        locs = r["locations"].split("|")
-        all_locs = [x for x in t.get("locations", "").split("|") if x]
+    out = []
+    for r in _csv(HERE / "personas.csv"):
+        perms = r["workspace_permissions"].split("|")
+        admin = r["client_id"] == "ALL"  # the Exzeo Data & Analytics team: template + every carrier (the app's "admin" persona)
+        csm = r["client_id"] == "CSM"  # Exzeo Customer Success: all carriers, builds in each carrier workspace
+        if admin:
+            tier, key = "Exzeo · Data engineering", "admin"
+        elif csm:
+            tier, key = "Exzeo · Customer Success", "ai"
+        else:
+            tier, key = TIER["ANALYZE" if "ANALYZE" in perms else "VIEW"]
+        client = "Exzeo" if admin or csm else CLIENTS[r["client_id"]]
         out.append({
-            "id": r["user_id"], "userId": r["user_id"], "name": f'{r["first_name"]} {r["last_name"]}',
-            "initials": (r["first_name"][:1] + r["last_name"][:1]).upper(),
-            "role": f'{r["role"]} · {t.get("client_name", r["client_id"])}', "tagline": r["story"],
-            "workspace": r["workspace_id"], "client": t.get("client_name", r["client_id"]), "tier": tier, "tierKey": tier_key,
-            "products": r["data_products"].split("|"),
-            "locations": [f"All {len(all_locs)} locations" if all_locs else "All locations"] if locs == ["ALL"]
-            else [locations.get(x, x) for x in locs],
-            "permissions": r["workspace_permissions"].split("|"),
+            "id": "admin" if admin else r["user_id"], "userId": r["user_id"],
+            "name": f'{r["first_name"]} {r["last_name"]}', "initials": (r["first_name"][:1] + r["last_name"][:1]).upper(),
+            "role": f'{r["role"]} · {client}', "tagline": r["story"], "workspace": r["workspace_id"], "client": client,
+            "tier": tier, "tierKey": key, "products": PRODUCTS, "locations": ["All carriers"] if admin or csm else [client], "permissions": perms,
         })
     return out
 
@@ -85,13 +83,12 @@ PERSONAS = _personas()
 
 
 def token_for(persona):
-    if persona == "admin":
-        return ADMIN_TOKEN
     p = next((p for p in PERSONAS if p["id"] == persona), None)
-    f = HERE / ".tokens.json"
-    if not p or not f.exists():
-        return None
-    return json.loads(f.read_text()).get(p["userId"])
+    # CSM + carrier users: demo_app/.tokens.json (public build); the data team (admin): ../.tokens.json (gitignored, local only)
+    for f in (HERE / ".tokens.json", ROOT / ".tokens.json"):
+        if p and f.exists() and json.loads(f.read_text()).get(p["userId"]):
+            return json.loads(f.read_text())[p["userId"]]
+    return None
 
 
 def gd(path, token=ADMIN_TOKEN):
@@ -106,7 +103,7 @@ TTL = 300  # seconds before the overview is refreshed in the background
 
 
 def _build_overview():
-    """Admin view of the conference tree. All GoodData calls run in parallel."""
+    """Admin view of the Exzeo tree. All GoodData calls run in parallel."""
     with ThreadPoolExecutor(12) as ex:
         f_ws = ex.submit(gd, "/api/v1/entities/workspaces?include=parent&size=500")
         f_wdf = ex.submit(gd, "/api/v1/layout/workspaceDataFilters")
@@ -158,7 +155,7 @@ def _build_overview():
                            "skills": at.get("customSkills") if at.get("skillsMode") == "custom" else ["all skills"],
                            "availableToAll": at.get("availableToAll"),
                            "groups": [g["id"] for g in a.get("relationships", {}).get("userGroups", {}).get("data", [])],
-                           "conference": a["id"].startswith("viventium-")})
+                           "conference": a["id"].startswith("exzeo-")})
 
     return {"host": f"https://{HOST}", "parent": PARENT_WS, "reportId": REPORT_ID, "workspaces": details,
             "themes": themes, "wdfs": wdfs, "groups": groups, "members": members, "agents": agents}
@@ -240,7 +237,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def _proxy(self, method, url):
-        token = token_for(self.headers.get("X-Persona", "admin"))
+        token = token_for(self.headers.get("X-Persona", PERSONAS[0]["id"]))  # every persona = a demo user token
         if not token:
             return self._json({"error": "persona has no API token; run demo_app/setup_tokens.py"}, 401)
         length = int(self.headers.get("Content-Length") or 0)
@@ -291,7 +288,7 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     srv = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
     srv.daemon_threads = True
-    print(f"Viventium demo backend → http://127.0.0.1:{PORT}  (UI: cd demo_app/web && npm run dev → http://localhost:5173)")
+    print(f"Exzeo demo backend → http://127.0.0.1:{PORT}  (UI: cd demo_app/web && npm run dev → http://localhost:5173)")
     missing = [p["name"] for p in PERSONAS if not token_for(p["id"])]
     if missing:
         print(f"  ! no API token yet for: {', '.join(missing)} → run: python3 demo_app/setup_tokens.py")

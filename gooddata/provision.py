@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
 """
-Provision the Viventium multitenant setup in GoodData Cloud. Safe to re-run (existing objects are kept).
+Provision the P&C insurance multitenant setup in GoodData Cloud. Safe to re-run (existing objects are kept).
 
     set -a; . ../.env; set +a
     python3 provision.py                     # WDF + all client workspaces
-    python3 provision.py --client riverstone # one client only (live provisioning demo)
+    python3 provision.py --client brightwater # one client only (live provisioning demo)
 
-Only the dedicated client workspaces live here. The full tenancy (dedicated workspaces + the shared Base
-shard, client groups, user data filters, personas) is reconciled from tenancy/tenant_mapping.csv by
-tenancy/reconcile.py, which is the source of truth.
+Child workspace per carrier (pc_insurance_<client>), WDF client_id = carrier id.
 
-Run `gd deploy` (from viventium/) between creating the WDF and creating the clients the first time,
+Run `gd deploy` (from pc_insurance/) between creating the WDF and creating the clients the first time,
 because the datasets reference the `client_id` filter.
 """
 import argparse
@@ -21,12 +19,14 @@ import urllib.error
 import urllib.request
 
 HOST = os.environ.get("GD_HOST", "https://sandrasuszterova.demo.cloud.gooddata.com")
-PARENT = os.environ.get("GD_PARENT", "a60f79ad0a99473fafe4d043228d5bd7")
+PARENT = os.environ.get("GD_PARENT", "pc_insurance")
 JSONAPI = "application/vnd.gooddata.api+json"
 CLIENTS = {
-    "riverstone": "Riverstone Health Partners",
-    "hearthside": "HearthSide Home Care",
+    "gulfstream": "Gulfstream Home",
+    "brightwater": "Brightwater",
+    "harborview": "Harborview",
 }
+WS = {c: f"pc_insurance_{c}" for c in CLIENTS}
 
 
 def call(method, path, body=None, ctype=JSONAPI):
@@ -60,15 +60,15 @@ def main():
         print("Workspace data filter")
         create(f"/api/v1/entities/workspaces/{PARENT}/workspaceDataFilters",
                {"data": {"id": "client_id", "type": "workspaceDataFilter",
-                         "attributes": {"title": "Client ID", "description": "Tenant isolation by Viventium client",
+                         "attributes": {"title": "Client ID", "description": "Tenant isolation by carrier",
                                         "columnName": "wdf__client_id"}}}, "client_id")
     for cid in ([args.client] if args.client else CLIENTS):
         print(f"Client {cid}")
         create("/api/v1/entities/workspaces",
-               {"data": {"id": cid, "type": "workspace", "attributes": {"name": CLIENTS[cid]},
+               {"data": {"id": WS[cid], "type": "workspace", "attributes": {"name": f"P&C Insurance | {CLIENTS[cid]}"},
                          "relationships": {"parent": {"data": {"id": PARENT, "type": "workspace"}}}}},
-               f"workspace {cid}")
-        create(f"/api/v1/entities/workspaces/{cid}/workspaceDataFilterSettings",
+               f"workspace {WS[cid]}")
+        create(f"/api/v1/entities/workspaces/{WS[cid]}/workspaceDataFilterSettings",
                {"data": {"id": cid, "type": "workspaceDataFilterSetting",
                          "attributes": {"title": CLIENTS[cid], "filterValues": [cid]},
                          "relationships": {"workspaceDataFilter": {"data": {"id": "client_id",
@@ -78,3 +78,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

@@ -1,312 +1,350 @@
 {
  "host": "https://sandrasuszterova.demo.cloud.gooddata.com",
- "parent": "a60f79ad0a99473fafe4d043228d5bd7",
- "reportId": "dp_payroll_report",
+ "parent": "pc_insurance",
+ "reportId": "",
  "workspaces": [
   {
-   "id": "a60f79ad0a99473fafe4d043228d5bd7",
-   "name": "Viventium",
+   "id": "pc_insurance",
+   "name": "P&C Insurance Analytics",
    "isParent": true,
-   "themeId": "viventium",
-   "permissions": [],
-   "hierarchyPermissions": [],
-   "dashboards": [
-    {
-     "id": "p01_applicant_tracking",
-     "title": "1. Applicant Tracking"
-    },
-    {
-     "id": "p02_onboarding",
-     "title": "2. Onboarding"
-    },
-    {
-     "id": "p03_scheduling",
-     "title": "3. Scheduling"
-    },
-    {
-     "id": "p04_time_attendance",
-     "title": "4. Time & Attendance"
-    },
-    {
-     "id": "p05_payroll",
-     "title": "5. Payroll"
-    },
-    {
-     "id": "p06_on_demand_pay",
-     "title": "6. On-Demand Pay"
-    },
-    {
-     "id": "p07_benefits",
-     "title": "7. Benefits Administration"
-    },
-    {
-     "id": "p08_aca",
-     "title": "8. ACA Compliance"
-    },
-    {
-     "id": "p09_lms",
-     "title": "9. Learning (LMS)"
-    },
-    {
-     "id": "p10_exclusion_monitoring",
-     "title": "10. Exclusion Monitoring"
-    },
-    {
-     "id": "p11_hr",
-     "title": "11. HR & Workforce"
-    }
-   ]
-  },
-  {
-   "id": "hearthside",
-   "name": "HearthSide Home Care \u00b7 Analytics tier (dedicated)",
-   "isParent": false,
-   "themeId": "viventium_hearthside",
+   "themeId": "pc_insurance",
    "permissions": [
     {
-     "name": "ANALYZE",
+     "name": "CREATE_AUTOMATION",
      "assignee": {
-      "id": "viv.hearthside.scheduler",
-      "type": "user"
+      "id": "pci_customer_success",
+      "type": "userGroup"
+     }
+    },
+    {
+     "name": "CREATE_FILTER_VIEW",
+     "assignee": {
+      "id": "pci_customer_success",
+      "type": "userGroup"
      }
     },
     {
      "name": "EXPORT",
      "assignee": {
-      "id": "viv.hearthside.scheduler",
-      "type": "user"
+      "id": "pci_customer_success",
+      "type": "userGroup"
+     }
+    },
+    {
+     "name": "USE_AI_ASSISTANT",
+     "assignee": {
+      "id": "pci_customer_success",
+      "type": "userGroup"
+     }
+    },
+    {
+     "name": "VIEW",
+     "assignee": {
+      "id": "pci_customer_success",
+      "type": "userGroup"
+     }
+    },
+    {
+     "name": "MANAGE",
+     "assignee": {
+      "id": "pci_data_team",
+      "type": "userGroup"
      }
     }
    ],
-   "hierarchyPermissions": [],
-   "dashboards": [
-    {
-     "id": "p01_applicant_tracking",
-     "title": "1. Applicant Tracking"
-    },
-    {
-     "id": "p02_onboarding",
-     "title": "2. Onboarding"
-    },
-    {
-     "id": "p03_scheduling",
-     "title": "3. Scheduling"
-    },
-    {
-     "id": "p04_time_attendance",
-     "title": "4. Time & Attendance"
-    },
-    {
-     "id": "p05_payroll",
-     "title": "5. Payroll"
-    },
-    {
-     "id": "p06_on_demand_pay",
-     "title": "6. On-Demand Pay"
-    },
-    {
-     "id": "p07_benefits",
-     "title": "7. Benefits Administration"
-    },
-    {
-     "id": "p08_aca",
-     "title": "8. ACA Compliance"
-    },
-    {
-     "id": "p09_lms",
-     "title": "9. Learning (LMS)"
-    },
-    {
-     "id": "p10_exclusion_monitoring",
-     "title": "10. Exclusion Monitoring"
-    },
-    {
-     "id": "p11_hr",
-     "title": "11. HR & Workforce"
-    }
-   ]
-  },
-  {
-   "id": "riverstone",
-   "name": "Riverstone Health Partners \u00b7 AI tier (dedicated)",
-   "isParent": false,
-   "themeId": "viventium_riverstone",
-   "permissions": [
+   "hierarchyPermissions": [
     {
      "name": "ANALYZE",
      "assignee": {
-      "id": "viv.riverstone.payroll",
-      "type": "user"
+      "id": "pci_customer_success",
+      "type": "userGroup"
      }
     },
     {
      "name": "CREATE_AUTOMATION",
      "assignee": {
-      "id": "viv.riverstone.payroll",
-      "type": "user"
+      "id": "pci_customer_success",
+      "type": "userGroup"
+     }
+    },
+    {
+     "name": "CREATE_FILTER_VIEW",
+     "assignee": {
+      "id": "pci_customer_success",
+      "type": "userGroup"
      }
     },
     {
      "name": "EXPORT",
      "assignee": {
-      "id": "viv.riverstone.payroll",
-      "type": "user"
+      "id": "pci_customer_success",
+      "type": "userGroup"
      }
     },
     {
      "name": "USE_AI_ASSISTANT",
      "assignee": {
-      "id": "viv.riverstone.payroll",
-      "type": "user"
+      "id": "pci_customer_success",
+      "type": "userGroup"
      }
     },
     {
-     "name": "USE_AI_ASSISTANT",
+     "name": "MANAGE",
      "assignee": {
-      "id": "viv.riverstone.recruiter",
-      "type": "user"
-     }
-    },
-    {
-     "name": "VIEW",
-     "assignee": {
-      "id": "viv.riverstone.recruiter",
-      "type": "user"
+      "id": "pci_data_team",
+      "type": "userGroup"
      }
     }
    ],
-   "hierarchyPermissions": [],
    "dashboards": [
     {
-     "id": "p01_applicant_tracking",
-     "title": "1. Applicant Tracking"
+     "id": "agency_network",
+     "title": "5. Agency Network & Appointments"
     },
     {
-     "id": "p02_onboarding",
-     "title": "2. Onboarding"
+     "id": "billing_compliance",
+     "title": "6. Billing & Compliance"
     },
     {
-     "id": "p03_scheduling",
-     "title": "3. Scheduling"
+     "id": "claims_catastrophe",
+     "title": "3. Claims & Catastrophe"
     },
     {
-     "id": "p04_time_attendance",
-     "title": "4. Time & Attendance"
+     "id": "exec_command_center",
+     "title": "1. Executive Command Center"
     },
     {
-     "id": "p05_payroll",
-     "title": "5. Payroll"
+     "id": "service_center_sla",
+     "title": "4. Service Center & SLAs"
     },
     {
-     "id": "p06_on_demand_pay",
-     "title": "6. On-Demand Pay"
-    },
-    {
-     "id": "p07_benefits",
-     "title": "7. Benefits Administration"
-    },
-    {
-     "id": "p08_aca",
-     "title": "8. ACA Compliance"
-    },
-    {
-     "id": "p09_lms",
-     "title": "9. Learning (LMS)"
-    },
-    {
-     "id": "p10_exclusion_monitoring",
-     "title": "10. Exclusion Monitoring"
-    },
-    {
-     "id": "p11_hr",
-     "title": "11. HR & Workforce"
+     "id": "underwriting_policy",
+     "title": "2. Underwriting & Policy"
     }
    ]
   },
   {
-   "id": "shard_base_01",
-   "name": "Base Shard 01 \u00b7 shared (view only)",
+   "id": "pc_insurance_brightwater",
+   "name": "P&C Insurance | Brightwater",
    "isParent": false,
-   "themeId": "viventium",
+   "themeId": "pc_insurance_brightwater",
    "permissions": [
     {
-     "name": "VIEW",
+     "name": "CREATE_AUTOMATION",
      "assignee": {
-      "id": "viv.littleoak.scheduler",
-      "type": "user"
+      "id": "pci_client_brightwater",
+      "type": "userGroup"
+     }
+    },
+    {
+     "name": "CREATE_FILTER_VIEW",
+     "assignee": {
+      "id": "pci_client_brightwater",
+      "type": "userGroup"
+     }
+    },
+    {
+     "name": "EXPORT_PDF",
+     "assignee": {
+      "id": "pci_client_brightwater",
+      "type": "userGroup"
+     }
+    },
+    {
+     "name": "USE_AI_ASSISTANT",
+     "assignee": {
+      "id": "pci_client_brightwater",
+      "type": "userGroup"
      }
     },
     {
      "name": "VIEW",
      "assignee": {
-      "id": "viv.maplehollow.payroll",
-      "type": "user"
-     }
-    },
-    {
-     "name": "VIEW",
-     "assignee": {
-      "id": "viv.willowbend.hr",
-      "type": "user"
+      "id": "pci_client_brightwater",
+      "type": "userGroup"
      }
     }
    ],
    "hierarchyPermissions": [],
    "dashboards": [
     {
-     "id": "p01_applicant_tracking",
-     "title": "1. Applicant Tracking"
+     "id": "agency_network",
+     "title": "5. Agency Network & Appointments"
     },
     {
-     "id": "p02_onboarding",
-     "title": "2. Onboarding"
+     "id": "billing_compliance",
+     "title": "6. Billing & Compliance"
     },
     {
-     "id": "p03_scheduling",
-     "title": "3. Scheduling"
+     "id": "claims_catastrophe",
+     "title": "3. Claims & Catastrophe"
     },
     {
-     "id": "p04_time_attendance",
-     "title": "4. Time & Attendance"
+     "id": "exec_command_center",
+     "title": "1. Executive Command Center"
     },
     {
-     "id": "p05_payroll",
-     "title": "5. Payroll"
+     "id": "service_center_sla",
+     "title": "4. Service Center & SLAs"
     },
     {
-     "id": "p06_on_demand_pay",
-     "title": "6. On-Demand Pay"
+     "id": "underwriting_policy",
+     "title": "2. Underwriting & Policy"
     },
     {
-     "id": "p07_benefits",
-     "title": "7. Benefits Administration"
+     "id": "bw_service_recovery",
+     "title": "Brightwater \u00b7 Service Capacity & SLA Recovery"
+    }
+   ]
+  },
+  {
+   "id": "pc_insurance_gulfstream",
+   "name": "P&C Insurance | Gulfstream Home",
+   "isParent": false,
+   "themeId": "pc_insurance_gulfstream",
+   "permissions": [
+    {
+     "name": "CREATE_AUTOMATION",
+     "assignee": {
+      "id": "pci_client_gulfstream",
+      "type": "userGroup"
+     }
     },
     {
-     "id": "p08_aca",
-     "title": "8. ACA Compliance"
+     "name": "CREATE_FILTER_VIEW",
+     "assignee": {
+      "id": "pci_client_gulfstream",
+      "type": "userGroup"
+     }
     },
     {
-     "id": "p09_lms",
-     "title": "9. Learning (LMS)"
+     "name": "EXPORT_PDF",
+     "assignee": {
+      "id": "pci_client_gulfstream",
+      "type": "userGroup"
+     }
     },
     {
-     "id": "p10_exclusion_monitoring",
-     "title": "10. Exclusion Monitoring"
+     "name": "USE_AI_ASSISTANT",
+     "assignee": {
+      "id": "pci_client_gulfstream",
+      "type": "userGroup"
+     }
     },
     {
-     "id": "p11_hr",
-     "title": "11. HR & Workforce"
+     "name": "VIEW",
+     "assignee": {
+      "id": "pci_client_gulfstream",
+      "type": "userGroup"
+     }
+    }
+   ],
+   "hierarchyPermissions": [],
+   "dashboards": [
+    {
+     "id": "agency_network",
+     "title": "5. Agency Network & Appointments"
+    },
+    {
+     "id": "billing_compliance",
+     "title": "6. Billing & Compliance"
+    },
+    {
+     "id": "claims_catastrophe",
+     "title": "3. Claims & Catastrophe"
+    },
+    {
+     "id": "exec_command_center",
+     "title": "1. Executive Command Center"
+    },
+    {
+     "id": "service_center_sla",
+     "title": "4. Service Center & SLAs"
+    },
+    {
+     "id": "underwriting_policy",
+     "title": "2. Underwriting & Policy"
+    }
+   ]
+  },
+  {
+   "id": "pc_insurance_harborview",
+   "name": "P&C Insurance | Harborview",
+   "isParent": false,
+   "themeId": "pc_insurance_harborview",
+   "permissions": [
+    {
+     "name": "CREATE_AUTOMATION",
+     "assignee": {
+      "id": "pci_client_harborview",
+      "type": "userGroup"
+     }
+    },
+    {
+     "name": "CREATE_FILTER_VIEW",
+     "assignee": {
+      "id": "pci_client_harborview",
+      "type": "userGroup"
+     }
+    },
+    {
+     "name": "EXPORT_PDF",
+     "assignee": {
+      "id": "pci_client_harborview",
+      "type": "userGroup"
+     }
+    },
+    {
+     "name": "USE_AI_ASSISTANT",
+     "assignee": {
+      "id": "pci_client_harborview",
+      "type": "userGroup"
+     }
+    },
+    {
+     "name": "VIEW",
+     "assignee": {
+      "id": "pci_client_harborview",
+      "type": "userGroup"
+     }
+    }
+   ],
+   "hierarchyPermissions": [],
+   "dashboards": [
+    {
+     "id": "agency_network",
+     "title": "5. Agency Network & Appointments"
+    },
+    {
+     "id": "billing_compliance",
+     "title": "6. Billing & Compliance"
+    },
+    {
+     "id": "claims_catastrophe",
+     "title": "3. Claims & Catastrophe"
+    },
+    {
+     "id": "exec_command_center",
+     "title": "1. Executive Command Center"
+    },
+    {
+     "id": "service_center_sla",
+     "title": "4. Service Center & SLAs"
+    },
+    {
+     "id": "underwriting_policy",
+     "title": "2. Underwriting & Policy"
     }
    ]
   }
  ],
  "themes": {
-  "viventium": {
-   "id": "viventium",
-   "name": "Viventium \u2013 Viventium",
+  "pc_insurance_brightwater": {
+   "id": "pc_insurance_brightwater",
+   "name": "Brightwater",
    "palette": {
     "primary": {
-     "base": "#8C21E7",
+     "base": "#5B3E96",
      "contrast": "#FFFFFF"
     },
     "error": {
@@ -320,32 +358,32 @@
     },
     "complementary": {
      "c0": "#FFFFFF",
-     "c1": "#FBF8FE",
-     "c2": "#FBF8FE",
-     "c3": "#E7DDF5",
-     "c4": "#E7DDF5",
+     "c1": "#F5F3FA",
+     "c2": "#F5F3FA",
+     "c3": "#E0DBEC",
+     "c4": "#E0DBEC",
      "c5": "#9A98A8",
      "c6": "#6E6C80",
      "c7": "#4F4D63",
-     "c8": "#591490",
-     "c9": "#140B42"
+     "c8": "#2E2152",
+     "c9": "#17102B"
     }
    },
-   "logo": "https://viventium.com/hs-fs/hubfs/viventium-logo.png?width=496&height=96&name=viventium-logo.png",
-   "cover": "https://viventium.com/hubfs/2025%20Marketing/Images/Brand%20Images/manager-in-conversation.jpg",
-   "accent": "#8C21E7",
+   "logo": null,
+   "cover": null,
+   "accent": "#F2B705",
    "header": {
-    "backgroundColor": "#FFFFFF",
-    "color": "#3A394E",
-    "activeColor": "#8C21E7"
+    "backgroundColor": "#2E2152",
+    "color": "#FFFFFF",
+    "activeColor": "#F2B705"
    }
   },
-  "viventium_riverstone": {
-   "id": "viventium_riverstone",
-   "name": "Viventium \u2013 Riverstone Health Partners",
+  "pc_insurance": {
+   "id": "pc_insurance",
+   "name": "P&C Insurance Platform",
    "palette": {
     "primary": {
-     "base": "#1B6F8C",
+     "base": "#0E7C86",
      "contrast": "#FFFFFF"
     },
     "error": {
@@ -359,32 +397,32 @@
     },
     "complementary": {
      "c0": "#FFFFFF",
-     "c1": "#F3F7FA",
-     "c2": "#F3F7FA",
-     "c3": "#DCE5EC",
-     "c4": "#DCE5EC",
+     "c1": "#F2F6F8",
+     "c2": "#F2F6F8",
+     "c3": "#D9E2E8",
+     "c4": "#D9E2E8",
      "c5": "#9A98A8",
      "c6": "#6E6C80",
      "c7": "#4F4D63",
-     "c8": "#12355B",
-     "c9": "#0D2238"
+     "c8": "#14324A",
+     "c9": "#0B1D2C"
     }
    },
-   "logo": "https://placehold.co/600x140/FFFFFF/12355B/png?text=Riverstone+Health&font=montserrat",
-   "cover": "https://placehold.co/1920x1080/12355B/12355B/png",
-   "accent": "#E0A526",
+   "logo": null,
+   "cover": null,
+   "accent": "#4FD1C5",
    "header": {
-    "backgroundColor": "#12355B",
+    "backgroundColor": "#14324A",
     "color": "#FFFFFF",
-    "activeColor": "#E0A526"
+    "activeColor": "#4FD1C5"
    }
   },
-  "viventium_hearthside": {
-   "id": "viventium_hearthside",
-   "name": "Viventium \u2013 HearthSide Home Care",
+  "pc_insurance_gulfstream": {
+   "id": "pc_insurance_gulfstream",
+   "name": "Gulfstream Home",
    "palette": {
     "primary": {
-     "base": "#C0532F",
+     "base": "#1F4E79",
      "contrast": "#FFFFFF"
     },
     "error": {
@@ -398,24 +436,63 @@
     },
     "complementary": {
      "c0": "#FFFFFF",
-     "c1": "#FBF6F3",
-     "c2": "#FBF6F3",
-     "c3": "#EADFD8",
-     "c4": "#EADFD8",
+     "c1": "#F3F6FA",
+     "c2": "#F3F6FA",
+     "c3": "#DAE2EC",
+     "c4": "#DAE2EC",
      "c5": "#9A98A8",
      "c6": "#6E6C80",
      "c7": "#4F4D63",
-     "c8": "#2E3A4F",
-     "c9": "#1E2533"
+     "c8": "#17324F",
+     "c9": "#0C1A2A"
     }
    },
-   "logo": "https://placehold.co/600x140/FFFFFF/C0532F/png?text=HearthSide+Home+Care&font=montserrat",
-   "cover": "https://placehold.co/1920x1080/2E3A4F/2E3A4F/png",
-   "accent": "#F2B544",
+   "logo": null,
+   "cover": null,
+   "accent": "#F28C28",
    "header": {
-    "backgroundColor": "#2E3A4F",
+    "backgroundColor": "#17324F",
     "color": "#FFFFFF",
-    "activeColor": "#F2B544"
+    "activeColor": "#F28C28"
+   }
+  },
+  "pc_insurance_harborview": {
+   "id": "pc_insurance_harborview",
+   "name": "Harborview",
+   "palette": {
+    "primary": {
+     "base": "#2C6E49",
+     "contrast": "#FFFFFF"
+    },
+    "error": {
+     "base": "#D1435B"
+    },
+    "warning": {
+     "base": "#FBBF24"
+    },
+    "success": {
+     "base": "#2F9E7A"
+    },
+    "complementary": {
+     "c0": "#FFFFFF",
+     "c1": "#F3F7F4",
+     "c2": "#F3F7F4",
+     "c3": "#DAE5DD",
+     "c4": "#DAE5DD",
+     "c5": "#9A98A8",
+     "c6": "#6E6C80",
+     "c7": "#4F4D63",
+     "c8": "#1E3A2B",
+     "c9": "#0F1E16"
+    }
+   },
+   "logo": null,
+   "cover": null,
+   "accent": "#C9A227",
+   "header": {
+    "backgroundColor": "#1E3A2B",
+    "color": "#FFFFFF",
+    "activeColor": "#C9A227"
    }
   }
  },
@@ -425,22 +502,21 @@
    "title": "Client ID",
    "column": "wdf__client_id",
    "values": {
-    "hearthside": [
-     "hearthside"
+    "pc_insurance_brightwater": [
+     "brightwater"
     ],
-    "riverstone": [
-     "riverstone"
+    "pc_insurance_gulfstream": [
+     "gulfstream"
     ],
-    "shard_base_01": [
-     "maplehollow",
-     "willowbend",
-     "littleoak"
+    "pc_insurance_harborview": [
+     "harborview"
     ]
    }
   }
  ],
  "groups": {
   "2e24dbaa-664c-49be-963c-01f1702196c5": "View Group",
+  "a14ad9c0-3a14-49db-99f4-c94bfbc6e092": "test",
   "adminGroup": "admin",
   "client_hearthside": "Client: HearthSide Home Care",
   "client_littleoak": "Client: Little Oak Behavioral Health",
@@ -453,55 +529,43 @@
   "db0d2a0a-61ab-4bae-b4c7-552eeeb34658": "test",
   "dp_aca_compliance": "Data Product: ACA Compliance",
   "dp_applicant_tracking": "Data Product: Applicant Tracking",
+  "dp_arcane_operations": "Data Product: Arcane Operations",
   "dp_benefits": "Data Product: Benefits",
+  "dp_budget_and_pacing": "Data Product: Budget & Pacing",
+  "dp_crm_and_offline_sales": "Data Product: CRM & Offline Sales",
   "dp_exclusion_monitoring": "Data Product: Exclusion Monitoring",
   "dp_hr": "Data Product: HR",
   "dp_lms": "Data Product: LMS",
+  "dp_measurement_and_incrementality": "Data Product: Measurement & Incrementality",
   "dp_onboarding": "Data Product: Onboarding",
   "dp_on_demand_pay": "Data Product: On-Demand Pay",
+  "dp_paid_media_performance": "Data Product: Paid Media Performance",
   "dp_payroll": "Data Product: Payroll",
+  "dp_product_feed_and_shopping": "Data Product: Product Feed & Shopping",
   "dp_scheduling": "Data Product: Scheduling",
+  "dp_social_creatives": "Data Product: Social Creatives",
   "dp_time_attendance": "Data Product: Time & Attendance",
-  "e1797ea1-3b76-48ba-b7ee-011b6a5388eb": "Analyze Group"
+  "dp_web_analytics_and_geo": "Data Product: Web Analytics & GEO",
+  "e1797ea1-3b76-48ba-b7ee-011b6a5388eb": "Analyze Group",
+  "maplehollow_managers": "Maple Hollow \u00b7 Managers",
+  "maplehollow_staff": "Maple Hollow \u00b7 Staff",
+  "pci_client_brightwater": "P&C \u00b7 Brightwater executives (client, view + AI)",
+  "pci_client_gulfstream": "P&C \u00b7 Gulfstream Home executives (client, view + AI)",
+  "pci_client_harborview": "P&C \u00b7 Harborview executives (client, view + AI)",
+  "pci_customer_success": "P&C \u00b7 Customer Success & Account Managers",
+  "pci_data_team": "P&C \u00b7 Data & Analytics Team",
+  "willowbend_managers": "Willowbend \u00b7 Managers",
+  "willowbend_staff": "Willowbend \u00b7 Staff"
  },
  "members": {
   "admin": [
-   "adminGroup"
+   "pci_data_team"
   ],
-  "viv.riverstone.payroll": [
-   "dp_aca_compliance",
-   "dp_benefits",
-   "dp_payroll",
-   "dp_on_demand_pay",
-   "dp_hr",
-   "client_riverstone"
+  "exz.csm": [
+   "pci_customer_success"
   ],
-  "viv.riverstone.recruiter": [
-   "dp_onboarding",
-   "dp_applicant_tracking",
-   "client_riverstone"
-  ],
-  "viv.hearthside.scheduler": [
-   "client_hearthside",
-   "dp_scheduling",
-   "dp_time_attendance"
-  ],
-  "viv.maplehollow.payroll": [
-   "dp_payroll",
-   "dp_on_demand_pay",
-   "client_maplehollow"
-  ],
-  "viv.willowbend.hr": [
-   "dp_hr",
-   "client_willowbend",
-   "dp_benefits",
-   "dp_exclusion_monitoring",
-   "dp_lms"
-  ],
-  "viv.littleoak.scheduler": [
-   "client_littleoak",
-   "dp_scheduling",
-   "dp_time_attendance"
+  "exz.brightwater.exec": [
+   "pci_client_brightwater"
   ]
  },
  "agents": [
@@ -547,6 +611,64 @@
    "conference": false
   },
   {
+   "id": "arcane-briefing-agent",
+   "name": "Client Briefing Agent",
+   "description": "Weekly briefing for an advertiser: spend, conversions and ROAS / CPA versus target, what moved, in which market, platform and campaign type.",
+   "skills": [
+    "dashboard_summary",
+    "visualization_summary",
+    "visualization",
+    "key_driver_analysis",
+    "anomaly_detection",
+    "dashboard_builder",
+    "dashboard_editor"
+   ],
+   "availableToAll": false,
+   "groups": [
+    "adminGroup",
+    "dp_paid_media_performance"
+   ],
+   "conference": false
+  },
+  {
+   "id": "arcane-budget-agent",
+   "name": "Budget & Pacing Agent",
+   "description": "Checks pacing against the media plan, forecasts month-end spend and proposes where to move unspent budget.",
+   "skills": [
+    "forecasting",
+    "what_if_analysis",
+    "visualization",
+    "alert",
+    "schedule_export",
+    "metric"
+   ],
+   "availableToAll": false,
+   "groups": [
+    "adminGroup",
+    "dp_budget_and_pacing"
+   ],
+   "conference": false
+  },
+  {
+   "id": "arcane-performance-agent",
+   "name": "Performance Doctor",
+   "description": "Diagnoses a performance drop: finds the market, platform and campaign type behind it and separates budget caps, auction pressure, conversion rate and tracking issues.",
+   "skills": [
+    "key_driver_analysis",
+    "anomaly_detection",
+    "visualization",
+    "forecasting",
+    "metric",
+    "alert"
+   ],
+   "availableToAll": false,
+   "groups": [
+    "adminGroup",
+    "dp_paid_media_performance"
+   ],
+   "conference": false
+  },
+  {
    "id": "default-ai-assistant",
    "name": "Default GoodData AI Assistant",
    "description": null,
@@ -558,6 +680,71 @@
     "adminGroup"
    ],
    "conference": false
+  },
+  {
+   "id": "exzeo-account-review-agent",
+   "name": "Account Review",
+   "description": "Prepares a carrier QBR or renewal review for Customer Success: book growth, loss ratio, SLAs and penalties, non-producing agent appointments, open regulatory filings.",
+   "skills": [
+    "dashboard_summary",
+    "visualization",
+    "key_driver_analysis",
+    "forecasting",
+    "schedule_export",
+    "metric"
+   ],
+   "availableToAll": false,
+   "groups": [
+    "adminGroup",
+    "pci_customer_success",
+    "pci_data_team"
+   ],
+   "conference": true
+  },
+  {
+   "id": "exzeo-briefing-agent",
+   "name": "Executive Briefing",
+   "description": "Briefing for a carrier executive: premium, losses, service levels and what needs attention, with the driver behind each change.",
+   "skills": [
+    "dashboard_summary",
+    "visualization_summary",
+    "visualization",
+    "key_driver_analysis",
+    "anomaly_detection"
+   ],
+   "availableToAll": false,
+   "groups": [
+    "adminGroup",
+    "pci_client_brightwater",
+    "pci_client_gulfstream",
+    "pci_client_harborview",
+    "pci_customer_success",
+    "pci_data_team"
+   ],
+   "conference": true
+  },
+  {
+   "id": "exzeo-sla-agent",
+   "name": "SLA Watch",
+   "description": "Checks the contractual SLAs of the embedded services (call center, claims first contact, back office, billing, appointments): breaches, at-risk SLAs and service credits.",
+   "skills": [
+    "key_driver_analysis",
+    "anomaly_detection",
+    "visualization",
+    "forecasting",
+    "alert",
+    "metric"
+   ],
+   "availableToAll": false,
+   "groups": [
+    "adminGroup",
+    "pci_client_brightwater",
+    "pci_client_gulfstream",
+    "pci_client_harborview",
+    "pci_customer_success",
+    "pci_data_team"
+   ],
+   "conference": true
   },
   {
    "id": "viventium-compliance-agent",
@@ -576,7 +763,7 @@
     "adminGroup",
     "dp_aca_compliance"
    ],
-   "conference": true
+   "conference": false
   },
   {
    "id": "viventium-next-steps-agent",
@@ -595,7 +782,7 @@
     "adminGroup",
     "client_riverstone"
    ],
-   "conference": true
+   "conference": false
   },
   {
    "id": "viventium-summary-agent",
@@ -613,7 +800,7 @@
     "adminGroup",
     "client_riverstone"
    ],
-   "conference": true
+   "conference": false
   }
  ]
 }

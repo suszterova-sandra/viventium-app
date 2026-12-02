@@ -45,16 +45,16 @@ a { color: inherit; }
 .persona-card .r { font-size: 12px; color: var(--chrome-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .avatar { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; flex: none; color: #0B0D10; }
-/* avatar colour = tier: Viventium internal, AI tier, Analytics tier, Base shard */
-.avatar.admin { background: #C4B5FD; }
-.avatar.ai { background: #7DD3FC; }
-.avatar.analytics { background: #86EFAC; }
-.avatar.base { background: #FDBA74; }
+/* avatar colour = package: Exzeo team, Analyze + AI, (Analyze), View + AI */
+.avatar.admin { background: #8FC9A9; }
+.avatar.ai { background: #FFB3AA; }
+.avatar.analytics { background: #A3D9D2; }
+.avatar.base { background: #C6CACC; }
 .tier-badge { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; vertical-align: 1px; white-space: nowrap; color: #0B0D10; }
-.tier-badge.admin { background: #EDE9FE; }
-.tier-badge.ai { background: #E0F2FE; }
-.tier-badge.analytics { background: #DCFCE7; }
-.tier-badge.base { background: #FFEDD5; }
+.tier-badge.admin { background: #DDEFE5; }
+.tier-badge.ai { background: #FFE4E0; }
+.tier-badge.analytics { background: #E0F2F1; }
+.tier-badge.base { background: #ECEEEF; }
 .avatar.sm { width: 24px; height: 24px; font-size: 10px; }
 
 .nav-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border-radius: 10px; border: 0; background: transparent; color: var(--chrome-text); text-align: left; font-size: 13.5px; }
@@ -693,7 +693,7 @@ body, .sidebar, .main, .topbar, .card, .composer { transition: background-color 
 .lang-seg button.on { background: var(--ws-surface); color: var(--ws-text); box-shadow: var(--shadow); }
 .lang-seg button:hover:not(.on) { color: var(--ws-text); }
 
-/* brand logos are wide wordmarks (Viventium and client logos): let logo tiles grow sideways */
+/* brand logos are wide wordmarks (Exzeo and carrier logos): let logo tiles grow sideways */
 .brand-mark:has(img) { width: auto; min-width: 34px; max-width: 84px; padding: 0 5px; flex: none; }
 .brand-mark img { width: auto; max-width: 74px; height: 24px; }
 .ws-logo:has(img) { width: auto; min-width: 40px; max-width: 120px; padding: 0 6px; }
@@ -702,7 +702,7 @@ body, .sidebar, .main, .topbar, .card, .composer { transition: background-color 
 .ws-card .logo:has(img) { width: auto; min-width: 48px; max-width: 150px; padding: 0 8px; }
 .ws-bar .ws-logo img { width: auto; max-width: 96px; height: 22px; }
 
-/* dark brand sidebar (Viventium for the admin): light borders on logo tiles, readable children lines */
+/* dark brand sidebar (Exzeo for internal personas): light borders on logo tiles, readable children lines */
 :root[data-chrome="dark"] .sidebar .ws-logo, :root[data-chrome="dark"] .nav-item .sw { border-color: rgba(255,255,255,.18); }
 :root[data-chrome="dark"] .nav-item.active { box-shadow: inset 3px 0 0 var(--chrome-accent); }
 
@@ -732,9 +732,9 @@ body, .sidebar, .main, .topbar, .card, .composer { transition: background-color 
 .cc .cc-template-note p { margin: 4px 0 0; max-width: 520px; }
 .cc .cc-lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
 .cc .cc-lane { border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 12px; border: 1px solid var(--ws-line); }
-.cc .cc-lane.ai { background: #F0F9FF; }
-.cc .cc-lane.analytics { background: #F0FDF4; }
-.cc .cc-lane.base { background: #FFF7ED; }
+.cc .cc-lane.ai { background: #FFF5F3; }
+.cc .cc-lane.analytics { background: #F0F9F8; }
+.cc .cc-lane.base { background: #F6F7F7; }
 .cc .cc-lane-h p { margin: 8px 0 8px; font-size: 13px; color: #1E2533; }
 .cc .cc-lane-h dl { display: grid; grid-template-columns: 82px 1fr; gap: 4px 8px; margin: 0; font-size: 12px; }
 .cc .cc-lane-h dt { color: #5B6472; }

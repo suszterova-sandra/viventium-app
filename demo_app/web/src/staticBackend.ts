@@ -1,35 +1,30 @@
 /**
  * Backend-less mode for static hosting (GitHub Pages). The browser does what demo_app/server.py does:
- *  - Client users (tenancy/personas.csv): their API tokens are part of the build (demo_app/.tokens.json), so every
- *    visitor can use the demo and switch between them.
- *  - Admin: no token anywhere. The admin signs in with their own GoodData login; calls then use the
- *    GoodData session (cookies) and the live overview. Without it, visitors get the published snapshot
+ *  - The Customer Success and carrier personas (Exzeo demo users) have API tokens compiled into the build
+ *    (demo_app/.tokens.json), so every visitor can switch between them.
+ *  - The admin has no token in the build: it is whoever is signed in to GoodData in this browser (session cookie).
+ *    Visitors without a session see the admin as "sign in" only.
+ *  - The Control Center facts (workspace tree, data filters, groups, agents) need organization-admin APIs: someone
+ *    signed in to GoodData in this browser gets them live, everyone else the published snapshot
  *    (public/overview.json, from demo_app/snapshot_overview.py).
  * The site's origin must be in the GoodData organization's allowed origins.
  */
 import userTokens from "../../.tokens.json";
+import personaList from "./personas.json";
 
 export const STATIC = import.meta.env.VITE_STATIC === "1";
 
 export const HOST = "sandrasuszterova.demo.cloud.gooddata.com";
-const PARENT_WS = "a60f79ad0a99473fafe4d043228d5bd7";
+const PARENT_WS = "pc_insurance"; // P&C Insurance Analytics (Exzeo template)
 /** Default report; the app opens the report of the persona's first data product (see products.ts). */
-const REPORT_ID = "dp_payroll_report";
+const REPORT_ID = ""; // no AI Publisher report in this demo
 
-// Same shape as server.py's PERSONAS (generated from ../tenancy/personas.csv + tenant_mapping.csv + locations.csv)
-const PERSONAS = [
-  {"id": "admin", "userId": "sandra.suszterova", "name": "Sandra Suszterova", "initials": "SS", "role": "Viventium internal admin", "tagline": "Viventium internal admin: sign in with your GoodData account", "workspace": "a60f79ad0a99473fafe4d043228d5bd7", "client": "Viventium", "tier": "Internal", "tierKey": "admin", "products": ["Payroll", "HR", "Scheduling", "Applicant Tracking", "Time & Attendance", "Benefits", "ACA Compliance", "On-Demand Pay", "Onboarding", "LMS", "Exclusion Monitoring"], "locations": ["All clients"], "permissions": ["MANAGE"]},
-  {"id": "viv.riverstone.payroll", "userId": "viv.riverstone.payroll", "name": "Paula Grant", "initials": "PG", "role": "Payroll Director · Riverstone Health Partners", "tagline": "AI tier: self-service + AI Assistant, enterprise roll-up across all 4 facilities", "workspace": "riverstone", "client": "Riverstone Health Partners", "tier": "AI tier", "tierKey": "ai", "products": ["Payroll", "On-Demand Pay", "ACA Compliance", "Benefits", "HR"], "locations": ["All 4 locations"], "permissions": ["ANALYZE", "EXPORT", "CREATE_AUTOMATION", "USE_AI_ASSISTANT"]},
-  {"id": "viv.riverstone.recruiter", "userId": "viv.riverstone.recruiter", "name": "Marcus Lee", "initials": "ML", "role": "HR Recruiter · Riverstone Health Partners", "tagline": "AI tier, but view only: recruiting products for the Brooklyn facility; no pay data", "workspace": "riverstone", "client": "Riverstone Health Partners", "tier": "AI tier", "tierKey": "ai", "products": ["Applicant Tracking", "Onboarding"], "locations": ["Brooklyn, NY"], "permissions": ["VIEW", "USE_AI_ASSISTANT"]},
-  {"id": "viv.hearthside.scheduler", "userId": "viv.hearthside.scheduler", "name": "Diana Ortiz", "initials": "DO", "role": "Scheduler · HearthSide Home Care", "tagline": "Analytics tier: builds own reports, no AI; Queens branch only", "workspace": "hearthside", "client": "HearthSide Home Care", "tier": "Analytics tier", "tierKey": "analytics", "products": ["Scheduling", "Time & Attendance"], "locations": ["Flushing, NY"], "permissions": ["ANALYZE", "EXPORT"]},
-  {"id": "viv.maplehollow.payroll", "userId": "viv.maplehollow.payroll", "name": "Ken Watanabe", "initials": "KW", "role": "Payroll Specialist · Maple Hollow Senior Living", "tagline": "Base shard: view only, sees only Maple Hollow although 3 clients share the workspace", "workspace": "shard_base_01", "client": "Maple Hollow Senior Living", "tier": "Base shard", "tierKey": "base", "products": ["Payroll", "On-Demand Pay"], "locations": ["All 4 locations"], "permissions": ["VIEW"]},
-  {"id": "viv.willowbend.hr", "userId": "viv.willowbend.hr", "name": "Grace Mensah", "initials": "GM", "role": "HR & Benefits Specialist · Willowbend Home Health & Hospice", "tagline": "Base shard: view only, Willowbend Knoxville hospice only", "workspace": "shard_base_01", "client": "Willowbend Home Health & Hospice", "tier": "Base shard", "tierKey": "base", "products": ["HR", "Benefits", "LMS", "Exclusion Monitoring"], "locations": ["Knoxville, TN"], "permissions": ["VIEW"]},
-  {"id": "viv.littleoak.scheduler", "userId": "viv.littleoak.scheduler", "name": "Ana Reyes", "initials": "AR", "role": "Scheduler · Little Oak Behavioral Health", "tagline": "Base shard: view only, Little Oak scheduling products only", "workspace": "shard_base_01", "client": "Little Oak Behavioral Health", "tier": "Base shard", "tierKey": "base", "products": ["Scheduling", "Time & Attendance"], "locations": ["All 3 locations"], "permissions": ["VIEW"]},
-];
+// generated by demo_app/setup_tokens.py from server.py's PERSONAS (demo_app/personas.csv)
+const PERSONAS = personaList as any[];
 
-// every persona except the admin has an API token in demo_app/.tokens.json, keyed by user id (= persona id)
+// every persona has an API token in demo_app/.tokens.json, keyed by GoodData user id
 const TOKENS: Record<string, string | undefined> = Object.fromEntries(
-  PERSONAS.filter((p) => p.id !== "admin").map((p) => [p.id, (userTokens as Record<string, string>)[p.userId]]),
+  PERSONAS.map((p) => [p.id, (userTokens as Record<string, string>)[p.userId]]),
 );
 
 /** GoodData's login page, coming back to this page afterwards. */
@@ -130,7 +125,7 @@ async function liveOverview(nativeFetch: typeof fetch) {
         skills: a.attributes.skillsMode === "custom" ? a.attributes.customSkills : ["all skills"],
         availableToAll: a.attributes.availableToAll,
         groups: (a.relationships?.userGroups?.data || []).map((g: any) => g.id),
-        conference: a.id.startsWith("viventium-"),
+        conference: a.id.startsWith("exzeo-"),
       })),
   };
 }
@@ -155,17 +150,18 @@ export function installStaticBackend() {
     if (url.origin !== window.location.origin) return nativeFetch(input, init);
 
     if (url.pathname.endsWith("/app/personas")) {
-      const signedIn = Boolean(await adminSession(nativeFetch));
       return json({
         host: `https://${HOST}`,
         parent: PARENT_WS,
         reportId: REPORT_ID,
-        personas: PERSONAS.map((p) => ({ ...p, available: p.id === "admin" ? signedIn : Boolean(TOKENS[p.id]) })),
+        personas: await Promise.all(
+          PERSONAS.map(async (p) => ({ ...p, available: p.id === "admin" ? Boolean(await adminSession(nativeFetch)) : Boolean(TOKENS[p.id]) })),
+        ),
       });
     }
     if (url.pathname.endsWith("/app/token")) {
       const t = TOKENS[url.searchParams.get("persona") || ""];
-      return t ? json({ token: t }) : json({ error: "the admin uses the GoodData session, not a token" }, 404);
+      return t ? json({ token: t }) : json({ error: "no token for this user" }, 404);
     }
     if (url.pathname.endsWith("/app/overview")) {
       try {
@@ -177,9 +173,10 @@ export function installStaticBackend() {
     const gdAt = url.pathname.indexOf("/gd/");
     if (gdAt >= 0) {
       const headers = new Headers(init.headers);
-      const persona = headers.get("X-Persona") || "admin";
+      const persona = headers.get("X-Persona") || PERSONAS[0]?.id;
       headers.delete("X-Persona");
       const target = `https://${HOST}${url.pathname.slice(gdAt + 3)}${url.search}`;
+      // the admin = the GoodData session in this browser, never an embedded token
       if (persona === "admin") return nativeFetch(target, { ...init, headers, credentials: "include" });
       const token = TOKENS[persona];
       if (!token) return json({ error: "no token for this user" }, 401);

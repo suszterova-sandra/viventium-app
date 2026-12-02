@@ -1,4 +1,4 @@
-"""Write web/public/overview.json: the Viventium admin overview (template + client workspaces, themes, the client_id
+"""Write web/public/overview.json: the Exzeo admin overview (template + client workspaces, themes, the client_id
 data filter, groups, AI Hub agents) that the static GitHub Pages build shows to visitors who are not signed in as an admin. Re-run after changing themes,
 workspaces or agents, then commit:
 

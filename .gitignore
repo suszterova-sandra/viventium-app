@@ -1,8 +1,12 @@
-# secrets: the admin token never leaves this machine
 .env
-# persona API tokens ARE committed on purpose: the static GitHub Pages build needs them (demo data only)
+.venv/
 demo_data/csv/
 __pycache__/
+prospect_notes/
+.tokens.json
 node_modules/
-dist/
+demo_app/web/dist/
+*.tsbuildinfo
 .DS_Store
+# internal sales notes (names of prospect contacts) stay out of the public repo
+DEMO_FLOW.md

@@ -1,0 +1,88 @@
+[
+ {
+  "id": "admin",
+  "userId": "exz.data",
+  "name": "Dana Brooks",
+  "initials": "DB",
+  "role": "Data Engineer · Exzeo",
+  "tagline": "Persona: data engineer (Exzeo Data & Analytics team): owns the data connection, semantic layer, metric store and dashboard templates. Builds a template for one carrier (Brightwater's Service Capacity & SLA Recovery) and promotes it to every carrier when it is reusable. Control Center = the template and every carrier workspace.",
+  "workspace": "pc_insurance",
+  "client": "Exzeo",
+  "tier": "Exzeo · Data engineering",
+  "tierKey": "admin",
+  "products": [
+   "Executive Command Center",
+   "Underwriting & Policy",
+   "Claims & Catastrophe",
+   "Service Center & SLAs",
+   "Agency Network & Appointments",
+   "Billing & Compliance"
+  ],
+  "locations": [
+   "All carriers"
+  ],
+  "permissions": [
+   "MANAGE"
+  ]
+ },
+ {
+  "id": "exz.csm",
+  "userId": "exz.csm",
+  "name": "Jordan Hayes",
+  "initials": "JH",
+  "role": "Customer Success Manager / Insurance Agent · Exzeo",
+  "tagline": "Persona: CSM / insurance agent (Exzeo Customer Success): the bridge between the carriers and the internal team. Sees all carriers side by side in the template (view + AI), and builds ad hoc dashboards, alerts and AI answers in each carrier workspace. Complex, recurring requests go to the Data & Analytics team.",
+  "workspace": "pc_insurance_brightwater",
+  "client": "Exzeo",
+  "tier": "Exzeo · Customer Success",
+  "tierKey": "ai",
+  "products": [
+   "Executive Command Center",
+   "Underwriting & Policy",
+   "Claims & Catastrophe",
+   "Service Center & SLAs",
+   "Agency Network & Appointments",
+   "Billing & Compliance"
+  ],
+  "locations": [
+   "All carriers"
+  ],
+  "permissions": [
+   "ANALYZE",
+   "EXPORT",
+   "CREATE_AUTOMATION",
+   "CREATE_FILTER_VIEW",
+   "USE_AI_ASSISTANT"
+  ]
+ },
+ {
+  "id": "exz.brightwater.exec",
+  "userId": "exz.brightwater.exec",
+  "name": "Rachel Kim",
+  "initials": "RK",
+  "role": "Chief Operating Officer · Brightwater",
+  "tagline": "Persona: end user on the customer side (carrier executive): view-only access to Brightwater's command center in Brightwater's theme, plus the AI Assistant for discovery (what changed, why, summaries), alerts and scheduled PDFs. Asks Customer Success for anything new; sees only Brightwater data, including the dashboard built only for Brightwater.",
+  "workspace": "pc_insurance_brightwater",
+  "client": "Brightwater",
+  "tier": "View + AI",
+  "tierKey": "base",
+  "products": [
+   "Executive Command Center",
+   "Underwriting & Policy",
+   "Claims & Catastrophe",
+   "Service Center & SLAs",
+   "Agency Network & Appointments",
+   "Billing & Compliance"
+  ],
+  "locations": [
+   "Brightwater"
+  ],
+  "permissions": [
+   "VIEW",
+   "EXPORT_PDF",
+   "CREATE_FILTER_VIEW",
+   "CREATE_AUTOMATION",
+   "USE_AI_ASSISTANT"
+  ]
+ }
+]

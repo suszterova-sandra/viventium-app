@@ -82,6 +82,10 @@ export function usePermissions(persona: PersonaId, ws: string | undefined) {
   return perms;
 }
 
+/** AI Publisher reports are readable only with CREATE_DOCUMENT (or MANAGE) on the workspace. */
+// no AI Publisher report in the Exzeo demo yet: the AI Report tab stays hidden
+export const canReadReports = (_perms: string[] | null) => false;
+
 export const canCreateContent = (perms: string[] | null) => !!perms && (perms.includes("ANALYZE") || perms.includes("MANAGE"));
 
 /** AI Assistant, AI summaries and agents need USE_AI_ASSISTANT on the workspace (the AI tier). */

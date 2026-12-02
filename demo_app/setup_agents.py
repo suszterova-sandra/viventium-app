@@ -1,10 +1,9 @@
-"""Create or update the three Viventium agents in AI Hub (idempotent).
+"""Create or update the three Exzeo agents in AI Hub (idempotent).
 
     python3 demo_app/setup_agents.py
 
-AI is the AI tier's differentiator: Summary and Next Steps go to the AI-tier client (client_riverstone) and
-admins; the Compliance agent (ACA, exclusion screening, overtime exposure) to admins and the ACA Compliance
-data product group. Analytics-tier and Base-shard users have no USE_AI_ASSISTANT and never see them.
+Every carrier executive group, Exzeo Customer Success and the Data & Analytics team get the Executive Briefing and the
+SLA Watch agents; the Account Review agent (QBR / renewal preparation) is for Exzeo's internal teams only.
 """
 import json
 import urllib.error
@@ -13,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ENV = dict(l.split("=", 1) for l in (ROOT / ".env").read_text().splitlines() if "=" in l)
-TOKEN = ENV["GOODDATA_API_TOKEN"].strip().strip('"')
+TOKEN = ENV["GOODDATA_API_TOKEN"].strip().strip('"')  # org admin, local only
 HOST = "https://sandrasuszterova.demo.cloud.gooddata.com"
 
 
@@ -33,28 +32,31 @@ def ins(title, content):
     return {"title": title, "strategy": "ALWAYS", "content": content}
 
 
+CARRIERS = ["pci_client_gulfstream", "pci_client_brightwater", "pci_client_harborview"]
+INTERNAL = ["pci_customer_success", "pci_data_team", "adminGroup"]
+
 AGENTS = [
-    dict(id="viventium-summary-agent", name="Workforce Summary Agent",
-         description="Summarizes payroll, scheduling, recruiting and HR dashboards in 5 bullets: what moved, by how much, at which facility and role.",
-         personality="You are a crisp workforce briefer for a post-acute care operator (skilled nursing, home care, hospice). Lead with the headline number, then context. Plain language, no filler.",
+    dict(id="exzeo-briefing-agent", name="Executive Briefing",
+         description="Briefing for a carrier executive: premium, losses, service levels and what needs attention, with the driver behind each change.",
+         personality="You brief the C-suite of a P&C insurance carrier. Lead with the headline, then the numbers and the driver. Plain business language, no filler.",
          skills=["dashboard_summary", "visualization_summary", "visualization", "key_driver_analysis", "anomaly_detection"],
-         instructions=[ins("Format", "Start with a one-line headline containing the key number. Then at most 5 bullets: metric, change vs previous period, and the main driver (facility/location, job role such as CNA, LPN, RN, or shift type)."),
-                       ins("Scope", "Only use governed metrics from this workspace. Always state the period and filters. Flag overtime, call-off or turnover spikes and anything else unusual with the word 'Anomaly'.")],
-         groups=["client_riverstone", "adminGroup"]),
-    dict(id="viventium-next-steps-agent", name="Next Steps Agent",
-         description="Turns the numbers into a short staffing and payroll action plan: who does what this week, plus alerts and scheduled exports to keep watching.",
-         personality="You are a pragmatic post-acute care operations lead (DON, administrator, payroll and HR). You speak in actions with owners and deadlines, not in analysis.",
-         skills=["visualization", "forecasting", "alert", "schedule_export", "visualization_summary", "dashboard_summary"],
-         instructions=[ins("Format", "Return 3 numbered next steps. Each: action, owner role (Administrator, DON, Scheduler, Payroll, HR/Recruiting), due date within 2 weeks, and the metric that proves it worked."),
-                       ins("Follow-up", "After the steps, offer an alert on the metric to watch (e.g. overtime %, call-off rate, agency cost) or a weekly export of the related dashboard. Ask before creating anything.")],
-         groups=["client_riverstone", "adminGroup"]),
-    dict(id="viventium-compliance-agent", name="Compliance Agent",
-         description="Checks HR compliance risk: ACA offer rate and penalty exposure, exclusion screening matches, overtime and wage-and-hour exposure, with forecasts.",
-         personality="You are a careful HR compliance analyst for post-acute care employers. Be precise, cite the metric and period, and separate facts from risk estimates. Never give legal advice.",
-         skills=["key_driver_analysis", "anomaly_detection", "forecasting", "what_if_analysis", "visualization", "metric"],
-         instructions=[ins("Format", "List at most 3 risks, ranked by exposure. Each: the rule (ACA 95% offer test, OIG/state exclusion, overtime), the evidence with numbers, the facility or role, and 'Exposure: <amount or range>'."),
-                       ins("Honesty", "If exposure cannot be estimated from the data, write 'exposure not estimated' instead of guessing. Recommend review by counsel or the compliance officer for any confirmed match.")],
-         groups=["adminGroup", "dp_aca_compliance"]),
+         instructions=[ins("Format", "Start with a one-line headline. Then at most 5 bullets: metric, change vs the previous quarter, and the driver (CAT event, state, line of business, queue, book growth). End with one next step."),
+                       ins("Rules", "Always split loss ratio into CAT and non-CAT. Compare complete periods only. Never mention or estimate another carrier's data.")],
+         groups=CARRIERS + INTERNAL),
+    dict(id="exzeo-sla-agent", name="SLA Watch",
+         description="Checks the contractual SLAs of the embedded services (call center, claims first contact, back office, billing, appointments): breaches, at-risk SLAs and service credits.",
+         personality="You are Exzeo's service-delivery analyst. Be precise, show the evidence and say what it costs in service credits.",
+         skills=["key_driver_analysis", "anomaly_detection", "visualization", "forecasting", "alert", "metric"],
+         instructions=[ins("Method", "List SLAs breached or at risk with target vs actual and the credit. Break call SLAs down by queue and month; compare with claims and call volume (CAT surges) and book growth."),
+                       ins("Format", "Return: 1) which SLAs miss and since when, 2) the service credits, 3) the likely cause, 4) an alert to set so it is caught next time. Ask before creating anything.")],
+         groups=CARRIERS + INTERNAL),
+    dict(id="exzeo-account-review-agent", name="Account Review",
+         description="Prepares a carrier QBR or renewal review for Customer Success: book growth, loss ratio, SLAs and penalties, non-producing agent appointments, open regulatory filings.",
+         personality="You are an Exzeo Customer Success Manager preparing a quarterly business review with a carrier. Balanced, factual, focused on actions for both sides.",
+         skills=["dashboard_summary", "visualization", "key_driver_analysis", "forecasting", "schedule_export", "metric"],
+         instructions=[ins("Format", "Sections: Book & growth, Losses (CAT vs non-CAT), Service levels & credits, Agency network (non-producing appointments, fees), Filings. Each: 2-3 numbers vs last quarter and one action."),
+                       ins("Rules", "Internal use: you may compare carriers in the template workspace. In a carrier workspace stay inside that carrier. Offer to schedule the export before the QBR; ask first.")],
+         groups=INTERNAL),
 ]
 
 if __name__ == "__main__":

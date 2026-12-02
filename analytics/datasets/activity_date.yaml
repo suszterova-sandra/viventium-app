@@ -3,8 +3,9 @@
 type: date
 id: activity_date
 title: Date
-description: 'Main date of every product: shift / work / check / request / application / assignment / screening / case / snapshot
-  date depending on the dataset.'
+description: 'Main date of every dataset: policy effective date, transaction date, earned month, loss date, payment date,
+  installment due date, quote date, call date, service request received date, SLA month, appointment date, fee date, filing
+  submitted date.'
 tags:
 - Shared Dimensions
 granularities:
@@ -20,4 +21,4 @@ granularities:
 - QUARTER_OF_YEAR
 - YEAR
 title_base: ''
-title_pattern: '%titleBase - %granularityTitle'
+title_pattern: '%granularityTitle'

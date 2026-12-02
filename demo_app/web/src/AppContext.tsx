@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { EXZEO_THEME } from "./constants";
 import { gd, installEmbedHandshake, setHost } from "./api";
 import type { Overview, Persona, PersonaId, Route, Tab, Theme, Workspace } from "./types";
 import { localeOf, translate, type Key, type Lang } from "./i18n";
@@ -56,7 +57,7 @@ let handshakeInstalled = false;
 
 export function AppProvider({ children }: { children: (state: "loading" | "ready" | string) => ReactNode }) {
   const [personas, setPersonas] = useState<Persona[]>([]);
-  const [personaId, setPersonaId] = useState<PersonaId>((localStorage.getItem("persona") as PersonaId) || "admin");
+  const [personaId, setPersonaId] = useState<PersonaId>((localStorage.getItem("persona") as PersonaId) || "");
   const [overview, setOverview] = useState<Overview | null>(null);
   const [workspaces, setWorkspaces] = useState<Workspace[]>([]);
   const [route, setRoute] = useState<Route>({ view: "none" });
@@ -228,12 +229,12 @@ export function AppProvider({ children }: { children: (state: "loading" | "ready
     const persona = personas.find((p) => p.id === personaId) || personas[0];
     const homeWs = persona.id === "admin" ? overview.parent : workspaces.find((w) => !w.isParent)?.id || workspaces[0]?.id;
     const homeWsMeta = overview.workspaces.find((w) => w.id === homeWs);
-    const tenantTheme = persona.id !== "admin" && homeWsMeta?.themeId ? overview.themes[homeWsMeta.themeId] : undefined;
-    // the admin's platform carries the parent's brand (Viventium): its logo and theme colours
-    const parentTheme = overview.themes[overview.workspaces.find((w) => w.isParent)?.themeId || ""];
+    // Exzeo's internal personas (Data & Analytics, Customer Success) work in the Exzeo shell; carrier users in their carrier's theme
+    const internal = persona.id === "admin" || persona.client === "Exzeo";
+    const tenantTheme = !internal && homeWsMeta?.themeId ? overview.themes[homeWsMeta.themeId] : undefined;
     const brand = tenantTheme
       ? { name: workspaces.find((w) => w.id === homeWs)?.name || "Workspace", logo: tenantTheme.logo, logoBg: logoTile(tenantTheme), theme: tenantTheme }
-      : { name: "Viventium", logo: parentTheme?.logo, logoBg: "#FFFFFF", theme: parentTheme };
+      : { name: "Exzeo", logo: EXZEO_THEME.logo, logoBg: "#FFFFFF", theme: EXZEO_THEME };
     return {
       brand,
       homeWs,

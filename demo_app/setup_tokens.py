@@ -1,40 +1,23 @@
-"""Create API tokens for the Viventium demo personas (../tenancy/personas.csv) and store them in demo_app/.tokens.json (git-ignored).
+"""Copy the persona API tokens into demo_app/.tokens.json and write web/src/personas.json, the persona list the
+static GitHub Pages build uses (same shape as server.py's PERSONAS, from demo_app/personas.csv).
 
-    python3 demo_app/setup_tokens.py           # creates missing tokens only
-    python3 demo_app/setup_tokens.py --rotate  # delete and recreate
+    python3 demo_app/setup_tokens.py
 
-Uses the admin token from ../.env; an org admin may create tokens for other users.
-The app needs them so embedded dashboards and AI chat run with each user's own permissions.
+The Exzeo personas are API-only demo users (exz.*), tokens in ../.tokens.json (gitignored). The Customer Success
+Manager and the carrier executive tokens are committed and compiled into the static build on purpose, so visitors can
+switch users; neither is an organization admin. The Data & Analytics team (MANAGE, data source access) stays local:
+on GitHub Pages that persona is a GoodData sign-in.
 """
-import csv
 import json
-import sys
 from pathlib import Path
 
-from setup_agents import req
+import server
 
-TOKENS = Path(__file__).resolve().parent / ".tokens.json"
-with open(Path(__file__).resolve().parent.parent / "tenancy" / "personas.csv", newline="") as f:
-    USERS = [r["user_id"] for r in csv.DictReader(f)]
-TOKEN_ID = "viventium-demo-app"
-
-
-def main(rotate=False):
-    store = json.loads(TOKENS.read_text()) if TOKENS.exists() else {}
-    for u in USERS:
-        if u in store and not rotate:
-            print(u, "token already present")
-            continue
-        req("DELETE", f"/api/v1/entities/users/{u}/apiTokens/{TOKEN_ID}")
-        s, t = req("POST", f"/api/v1/entities/users/{u}/apiTokens",
-                   {"data": {"id": TOKEN_ID, "type": "apiToken", "attributes": {}}})
-        if s != 201:
-            sys.exit(f"{u}: {s} {t[:300]}")
-        store[u] = json.loads(t)["data"]["attributes"]["bearerToken"]
-        print(u, "token created")
-    TOKENS.write_text(json.dumps(store, indent=2))
-    TOKENS.chmod(0o600)
-
-
-if __name__ == "__main__":
-    main("--rotate" in sys.argv)
+HERE = Path(__file__).resolve().parent
+tokens = json.loads((HERE.parent / ".tokens.json").read_text())
+assert all(not u.startswith(("sandra", "admin")) for u in tokens), "never embed a real admin token"
+# the admin's token stays local (server.py reads it from ../.tokens.json); on GitHub Pages the admin is a GoodData sign-in
+public = [p for p in server.PERSONAS if p["id"] != "admin"]
+(HERE / ".tokens.json").write_text(json.dumps({p["userId"]: tokens[p["userId"]] for p in public}, indent=2) + "\n")
+(HERE / "web" / "src" / "personas.json").write_text(json.dumps(server.PERSONAS, indent=1, ensure_ascii=False) + "\n")
+print(f"{len(server.PERSONAS)} personas, tokens -> {HERE / '.tokens.json'}, list -> web/src/personas.json")

@@ -6,10 +6,11 @@ Replay every dashboard widget the way the dashboard runs it and report data qual
     python3 gooddata/check_dashboards.py                 # parent + all client workspaces
     python3 gooddata/check_dashboards.py hearthside      # selected workspaces
 
-For each widget: visualization buckets + its filters + the dashboard default date filter (last 12 months)
-on the widget's date dataset (replacing the visualization's own filter on that dataset).
+For each widget: visualization buckets + its filters + the dashboard default Period filter (last full quarter)
+on the widget's date dataset (replacing the visualization's own filter on that dataset). Widgets without a
+date dataset ignore the Period filter and run with the visualization's own trend window.
 Flags: ERROR (execution failed), EMPTY (no rows / all values null), GAPS (>30 % null cells),
-SHORT (monthly trend with fewer than 12 months), THIN (ranking chart / table with < 2 rows).
+SHORT (monthly trend with fewer than 12 months, trend widgets only), THIN (ranking chart / table with < 2 rows).
 """
 import concurrent.futures as cf
 import json
@@ -19,9 +20,9 @@ import urllib.error
 import urllib.request
 
 HOST = os.environ.get("GD_HOST", "https://sandrasuszterova.demo.cloud.gooddata.com")
-PARENT = "a60f79ad0a99473fafe4d043228d5bd7"
-CLIENTS = ["riverstone", "hearthside", "shard_base_01"]  # see tenancy/tenant_mapping.csv
-DASH_DATE = {"granularity": "MONTH", "from": -11, "to": 0}
+PARENT = "pc_insurance"
+CLIENTS = ["pc_insurance_gulfstream", "pc_insurance_brightwater", "pc_insurance_harborview"]
+DASH_DATE = {"granularity": "QUARTER", "from": -1, "to": -1}
 
 
 def call(method, path, body=None):
@@ -121,7 +122,7 @@ def run_widget(ws, vis, w):
         return "EMPTY", "no data", nrows
     if nulls / len(cells) > 0.3:
         return "GAPS", f"{nulls}/{len(cells)} null cells", nrows
-    if months is not None and months < 12:
+    if months is not None and months < 12 and not date_ds:
         return "SHORT", f"{months} months", nrows
     if attrs and not month_view and nrows < 2 and vis["content"]["visualizationUrl"] not in ("local:donut",):
         return "THIN", f"{nrows} row", nrows
@@ -134,10 +135,20 @@ def main():
     vis = {v["id"]: v for v in am["visualizationObjects"]}
     targets = sys.argv[1:] or [PARENT] + CLIENTS
     jobs = []
-    for d in sorted(am["analyticalDashboards"], key=lambda x: x["id"]):
-        for w in widgets(d["content"]["layout"]):
+    # parent dashboards run in every target; client-only (native child) dashboards run in their own workspace
+    plan = [(d, targets) for d in am["analyticalDashboards"]]
+    for ws in targets:
+        if ws == PARENT:
+            continue
+        s, own = call("GET", f"/api/v1/layout/workspaces/{ws}/analyticsModel")
+        own = own["analytics"] if s == 200 else {}
+        vis.update({v["id"]: v for v in own.get("visualizationObjects") or []})
+        plan += [(d, [ws]) for d in own.get("analyticalDashboards") or []]
+    for d, wss in sorted(plan, key=lambda x: x[0]["id"]):
+        layouts = [t["layout"] for t in d["content"].get("tabs", [])] or [d["content"]["layout"]]
+        for w in (x for lay in layouts for x in widgets(lay)):
             vid = w["insight"]["identifier"]["id"]
-            for ws in targets:
+            for ws in wss:
                 jobs.append((d["title"], vid, ws, w))
     with cf.ThreadPoolExecutor(10) as ex:
         results = list(ex.map(lambda j: (j[0], j[1], j[2], *run_widget(j[2], vis[j[1]], j[3])), jobs))

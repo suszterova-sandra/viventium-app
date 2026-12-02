@@ -1,36 +1,51 @@
 import type { IconName } from "./icons";
+import type { Theme } from "./types";
 
 export const AGENT_STYLE: Record<string, { ico: IconName; bg: string; fg: string; short: string }> = {
-  "viventium-summary-agent": { ico: "summary", bg: "#EDE9FE", fg: "#5B21B6", short: "Summary" },
-  "viventium-next-steps-agent": { ico: "compass", bg: "#FEF3C7", fg: "#B45309", short: "Next steps" },
-  "viventium-compliance-agent": { ico: "shield", bg: "#DCFCE7", fg: "#15803D", short: "Compliance" },
+  "exzeo-briefing-agent": { ico: "summary", bg: "#E3F4E3", fg: "#2E6B2C", short: "Briefing" },
+  "exzeo-sla-agent": { ico: "shield", bg: "#E3ECF7", fg: "#1B3554", short: "SLA watch" },
+  "exzeo-account-review-agent": { ico: "compass", bg: "#FEF3C7", fg: "#B45309", short: "Account review" },
 };
 
 export const agentStyle = (id: string) => AGENT_STYLE[id] || { ico: "bot" as IconName, bg: "#F1F5F9", fg: "#334155", short: "Assistant" };
 
-/** Viventium's own agents (AI Hub) carry this id prefix. */
-export const isViventiumAgent = (id: string) => id.startsWith("viventium-");
+/** Exzeo's own agents (AI Hub) carry this id prefix. */
+export const isExzeoAgent = (id: string) => id.startsWith("exzeo-");
 
 export const PLAYBOOK = [
   {
-    agent: "viventium-summary-agent",
-    title: "Summarize",
+    agent: "exzeo-briefing-agent",
+    title: "Executive briefing",
     sub: "What happened and why",
-    prompt: "Summarize the workforce over the last 3 months: overtime %, call-off rate, turnover and gross pay. Which facility or job role stands out?",
+    prompt: "Summarize last quarter for me: premium, losses (CAT vs non-CAT), service levels and what needs attention.",
   },
   {
-    agent: "viventium-next-steps-agent",
-    title: "Next steps",
-    sub: "Who does what this week",
-    prompt: "Based on these results, what should the administrator, DON, scheduler and payroll team do in the next two weeks to bring overtime and call-offs down?",
+    agent: "exzeo-sla-agent",
+    title: "SLA watch",
+    sub: "Breaches and service credits",
+    prompt: "Which contractual SLAs did we miss or nearly miss in the last 6 months, what did they cost in service credits, and which call queues are slipping?",
   },
   {
-    agent: "viventium-compliance-agent",
-    title: "Compliance check",
-    sub: "Risks with exposure",
-    prompt: "Where are we exposed? Check the ACA offer rate against the 95% test, penalty exposure, exclusion screening matches and overtime by facility.",
+    agent: "exzeo-account-review-agent",
+    title: "Account review",
+    sub: "QBR preparation",
+    prompt: "Prepare a quarterly business review for this carrier: book growth, loss ratio, SLAs and penalties, non-producing agent appointments and open filings.",
   },
 ];
+
+/** Exzeo's shell brand (internal personas): logo and colours of the Exzeo website. */
+export const EXZEO_THEME: Theme = {
+  id: "exzeo",
+  name: "Exzeo",
+  palette: {
+    primary: { base: "#3B8639", contrast: "#FFFFFF" },
+    complementary: { c0: "#FFFFFF", c1: "#F3F6F9", c2: "#F3F6F9", c3: "#DCE3EC", c4: "#DCE3EC", c5: "#9A98A8", c6: "#6E6C80", c7: "#4F4D63", c8: "#1B3554", c9: "#0F1F33" },
+  },
+  logo: "https://cdn.prod.website-files.com/6797a6b5c734c8a068c27fc9/67b64b69a480c154b99565cc_Exzeo_logo_light_bg.svg",
+  cover: null,
+  accent: "#44D541",
+  header: { backgroundColor: "#1B3554", color: "#FFFFFF", activeColor: "#44D541" },
+};
 
 export const SKILL_LABEL: Record<string, string> = {
   visualization: "Visualization",
