@@ -42,7 +42,7 @@ function roundRobin(products: Product[], pick: (p: Product) => ProductKpi[]): Kp
   return out;
 }
 
-// key drivers: the lead KPI sliced by product category and by customer country
+// key drivers: the lead KPI sliced by state and by line of business
 const DIMS = [
   { id: "state", label: "states.state_code.state_name", noun: "State", target: (p: Product) => T(p.dashboard, p.dashTitle, p.byCategory.viz, p.byCategory.title) },
   { id: "line", label: "lines_of_business.lob_id.lob_name", noun: "Line", target: (p: Product) => T(p.dashboard, p.dashTitle, p.byCountry.viz, p.byCountry.title) },

@@ -13,8 +13,8 @@ import { Icon, type IconName } from "../icons";
 import { Prewarm } from "./Embed";
 import { STATIC } from "../staticBackend";
 
-const DIM_ICON: Record<string, IconName> = { category: "tag", country: "pin" };
-const DIM_KEY: Record<string, Key> = { category: "category", country: "country" };
+const DIM_ICON: Record<string, IconName> = { state: "pin", line: "tag" };
+const DIM_KEY: Record<string, Key> = { state: "state", line: "line" };
 
 // workspace chosen on the global Home, per user
 const globalWs = new Map<PersonaId, string>();
