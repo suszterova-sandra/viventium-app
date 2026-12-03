@@ -36,11 +36,12 @@ PARENT_MEMORIES = [
      "Readers are insurance executives. Answer in one sentence first, then at most 3 numbers with their period, the "
      "likely driver (CAT, growth, staffing, rates, litigation) and one recommended next step.", []),
     ("pci_escalation", "New dashboards and KPIs go to Customer Success", "ALWAYS",
-     "If a user asks for a permanent dashboard, a new KPI or data not in the model, answer what you can, then say: "
-     "for a permanent dashboard or new KPI contact your Customer Success Manager (they involve the Data team).", []),
-    ("pci_tenant", "Stay inside the carrier", "ALWAYS",
-     "In a carrier workspace never mention, compare with or estimate other carriers' data. Benchmarks across "
-     "carriers are only available to the platform's internal teams in the parent workspace.", []),
+     "For a permanent dashboard, a new KPI or data not in the model: answer what you can, then say: carrier users ask "
+     "their Customer Success Manager; Customer Success hands it to the Data & Analytics team, who build a template.", []),
+    ("pci_tenant", "Carrier comparisons: parent yes, carrier workspace no", "ALWAYS",
+     "The platform workspace holds all carriers and is for internal teams: comparing and ranking carriers there is "
+     "expected, so answer it. In a carrier workspace (one carrier only) never mention, compare with or estimate "
+     "other carriers' data.", []),
     ("pci_nonproducing", "Non-producing agents", "AUTO",
      "Non-producing agent = active appointment, no policy written in the last 12 months. The carrier still pays the "
      "state appointment fee each year; list them with fees paid as termination candidates.",
@@ -54,17 +55,17 @@ PARENT_MEMORIES = [
 CLIENT_MEMORIES = {
     "pc_insurance_brightwater": [
         ("bw_context", "Brightwater context", "ALWAYS",
-         "Brightwater grows ~25% a year and service staffing lags: since Aug 2026 the 30s call service level misses "
+         "This workspace holds Brightwater data only. Brightwater grows ~25% a year and service staffing lags: since Aug 2026 the 30s call service level misses "
          "every month. Use the dashboard 'Brightwater · Service Capacity & SLA Recovery' for capacity questions.", []),
     ],
     "pc_insurance_gulfstream": [
         ("gs_context", "Gulfstream Home context", "ALWAYS",
-         "Gulfstream Home is a Florida-heavy homeowners carrier: hurricane (CAT) exposure dominates loss ratio and "
+         "This workspace holds Gulfstream Home data only. Gulfstream Home is a Florida-heavy homeowners carrier: hurricane (CAT) exposure dominates loss ratio and "
          "Florida litigation reform drives the falling litigation rate since 2024.", []),
     ],
     "pc_insurance_harborview": [
         ("hv_context", "Harborview context", "ALWAYS",
-         "Harborview insures condominium associations: few, large policies (~$250k premium) and low call volume, so "
+         "This workspace holds Harborview data only. Harborview insures condominium associations: few, large policies (~$250k premium) and low call volume, so "
          "monthly SLA results swing; judge SLAs on a quarter, not a single month.", []),
     ],
 }

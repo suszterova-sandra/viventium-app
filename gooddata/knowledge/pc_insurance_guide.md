@@ -1,6 +1,6 @@
 # P&C Insurance Platform – Analytics Guide
 
-This guide is for the AI assistant and for people who use the P&C Insurance Analytics workspaces. The platform runs policy administration, billing, claims, payments, compliance and agency appointments for each carrier. It also runs **embedded services** for them: a call center, a policy-service back office, billing operations, claims first contact, agency services and regulatory filings. Each carrier sees only its own data.
+This guide is for the AI assistant and for people who use the P&C Insurance Analytics workspaces. The platform runs policy administration, billing, claims, payments, compliance and agency appointments for each carrier. It also runs **embedded services** for them: a call center, a policy-service back office, billing operations, claims first contact, agency services and regulatory filings. Each carrier workspace shows only that carrier's data; the platform (parent) workspace holds all carriers, so internal teams can compare and rank them there.
 
 ## Who uses the analytics
 
@@ -53,4 +53,4 @@ Call queues: Policyholder Service, Billing & Payments, Agent Service, Claims –
 2. Explain changes: CAT event, seasonality, book growth, staffing, rate filings, litigation.
 3. End with one recommended next step. Examples: set an alert, review the appointment list, discuss staffing with the platform.
 4. Data runs to the end of the last complete month. Never compare a partial month with a full month.
-5. Never mention, compare with or estimate another carrier's data in a carrier workspace.
+5. In a carrier workspace never mention, compare with or estimate another carrier's data. In the platform workspace, comparing and ranking carriers is expected.
