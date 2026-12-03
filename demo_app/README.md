@@ -11,7 +11,7 @@ number, dashboard and AI answer comes back with that user's own GoodData permiss
 
 | Persona | User | Access | What to show |
 |---|---|---|---|
-| Data engineer (Exzeo Data & Analytics) | Dana Brooks (`exz.data`, the app's admin) | MANAGE on the template and every carrier workspace, MANAGE on the data source | Control Center: template, carrier workspaces, data filter, who sees what, AI agents; the Brightwater-only template |
+| Data engineer (Exzeo Data & Analytics) | you, the organization admin (GoodData sign-in on GitHub Pages) | MANAGE on the template and every carrier workspace, MANAGE on the data source | Control Center: template, carrier workspaces, data filter, who sees what, AI agents; the Brightwater-only template |
 | CSM / insurance agent (Exzeo Customer Success) | Jordan Hayes (`exz.csm`) | Template: VIEW + export + alerts + AI. Every carrier workspace: ANALYZE + AI | All carriers side by side, then into each carrier: AI investigation, anomaly detection, ad hoc dashboards, alerts |
 | End user, customer side (carrier executive) | Rachel Kim (`exz.brightwater.exec`) | Brightwater only: VIEW + PDF export + filter views + alerts + AI | Brightwater's command center and its client-only dashboard; AI for discovery, nothing saved |
 

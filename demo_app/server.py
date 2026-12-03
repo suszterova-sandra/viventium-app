@@ -84,7 +84,9 @@ PERSONAS = _personas()
 
 def token_for(persona):
     p = next((p for p in PERSONAS if p["id"] == persona), None)
-    # CSM + carrier users: demo_app/.tokens.json (public build); the data team (admin): ../.tokens.json (gitignored, local only)
+    if p and p["id"] == "admin":  # the data engineer is the org admin (you): the .env token, local only
+        return ADMIN_TOKEN
+    # CSM + carrier users: demo_app/.tokens.json (public build), copied from ../.tokens.json (gitignored)
     for f in (HERE / ".tokens.json", ROOT / ".tokens.json"):
         if p and f.exists() and json.loads(f.read_text()).get(p["userId"]):
             return json.loads(f.read_text())[p["userId"]]

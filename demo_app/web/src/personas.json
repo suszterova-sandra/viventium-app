@@ -1,10 +1,10 @@
 [
  {
   "id": "admin",
-  "userId": "exz.data",
-  "name": "Dana Brooks",
-  "initials": "DB",
-  "role": "Data Engineer · Exzeo",
+  "userId": "sandra.suszterova",
+  "name": "Data Engineer",
+  "initials": "DE",
+  "role": "Data Engineer (org admin) · Exzeo",
   "tagline": "Persona: data engineer (Exzeo Data & Analytics team): owns the data connection, semantic layer, metric store and dashboard templates. Builds a template for one carrier (Brightwater's Service Capacity & SLA Recovery) and promotes it to every carrier when it is reusable. Control Center = the template and every carrier workspace.",
   "workspace": "pc_insurance",
   "client": "Exzeo",

@@ -286,6 +286,37 @@ THEMES = {
 }
 
 
+SPACER = ("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=")
+UNSPLASH = "https://images.unsplash.com/{}?w=1600&q=80&fm=jpg"
+# hero photo on the report cover and chapter pages, per workspace theme (Unsplash, free to use)
+HEROES = {
+    "pc_insurance": UNSPLASH.format("photo-1535498730771-e735b998cd64"),              # Miami skyline at dusk
+    "pc_insurance_gulfstream": UNSPLASH.format("photo-1564013799919-ab600027ffc6"),   # Florida home with pool
+    "pc_insurance_brightwater": UNSPLASH.format("photo-1580587771525-78b9dba3b914"),  # modern coastal home
+    "pc_insurance_harborview": UNSPLASH.format("photo-1545324418-cc1a3fa10c00"),      # condominium building
+}
+
+
+def add_report_style(content, hero, primary, dark, darkest, light, border, accent, muted):
+    """Colours and images the AI report (gooddata/build_report.py) reads through {theme.colors.*} and
+    {theme.assets.images.*}, so the same report renders in each carrier's brand."""
+    content["documents"]["colors"] = {
+        "backgrounds": [{"id": "page", "color": light}, {"id": "card", "color": "#FFFFFF"},
+                        {"id": "panel", "color": border}, {"id": "hero", "color": dark},
+                        {"id": "accent", "color": primary}],
+        "texts": [{"id": "default", "color": darkest}, {"id": "muted", "color": "#5C6B7A"},
+                  {"id": "subtle", "color": "#8A97A5"}, {"id": "accent", "color": primary},
+                  {"id": "inverse", "color": "#FFFFFF"}, {"id": "hero_muted", "color": muted},
+                  {"id": "highlight", "color": accent}],
+    }
+    img = lambda i, u, t: {"id": i, "url": u, "title": t, "altText": t}
+    bgs = [img("cover_bg", hero, "Cover background"), img("section_bg", hero, "Section background")]
+    rule = accent.lstrip("#")
+    content["assets"] = {"backgrounds": bgs, "images": bgs + [
+        img("accent_bar", f"https://placehold.co/1600x12/{rule}/{rule}/png", "Accent rule"),
+        img("spacer", SPACER, "Spacer")]}
+
+
 def call(method, path, body):
     req = urllib.request.Request(HOST + path, method=method, data=json.dumps(body).encode(),
                                  headers={"Authorization": f"Bearer {os.environ['GOODDATA_API_TOKEN']}",
@@ -310,6 +341,7 @@ def main():
         content = json.loads(TEMPLATE.format(primary=primary, dark=dark, darkest=darkest, light=light,
                                              border=border, accent=accent, muted=muted))
         content["documents"]["visualizationPalette"] = palette
+        add_report_style(content, HEROES[tid], primary, dark, darkest, light, border, accent, muted)
         s1 = upsert("theme", tid, {"name": name, "content": content})
         pal = [{"guid": f"{i + 1:02d}", "fill": {"r": int(c[1:3], 16), "g": int(c[3:5], 16), "b": int(c[5:7], 16)}}
                for i, c in enumerate(palette)]
