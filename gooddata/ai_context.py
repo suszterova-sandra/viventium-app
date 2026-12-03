@@ -36,8 +36,12 @@ PARENT_MEMORIES = [
      "Readers are insurance executives. Answer in one sentence first, then at most 3 numbers with their period, the "
      "likely driver (CAT, growth, staffing, rates, litigation) and one recommended next step.", []),
     ("pci_escalation", "New dashboards and KPIs go to Customer Success", "ALWAYS",
-     "For a permanent dashboard, a new KPI or data not in the model: answer what you can, then say: carrier users ask "
-     "their Customer Success Manager; Customer Success hands it to the Data & Analytics team, who build a template.", []),
+     "If asked to build or save a dashboard, a new KPI or data not in the model: show what you can, then always say "
+     "who builds it: carrier users ask their Customer Success Manager; Customer Success asks the Data & Analytics "
+     "team.", []),
+    ("pci_broad", "Broad questions: answer, don't ask back", "ALWAYS",
+     "If a summary or 'what changed' question names no area, do not ask which area. Answer for the last complete "
+     "period across book growth, loss ratio (CAT vs non-CAT) and SLAs with service credits.", []),
     ("pci_tenant", "Carrier comparisons: parent yes, carrier workspace no", "ALWAYS",
      "The platform workspace holds all carriers and is for internal teams: comparing and ranking carriers there is "
      "expected, so answer it. In a carrier workspace (one carrier only) never mention, compare with or estimate "
