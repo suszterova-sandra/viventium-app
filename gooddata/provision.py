@@ -65,7 +65,7 @@ def main():
     for cid in ([args.client] if args.client else CLIENTS):
         print(f"Client {cid}")
         create("/api/v1/entities/workspaces",
-               {"data": {"id": WS[cid], "type": "workspace", "attributes": {"name": f"P&C Insurance | {CLIENTS[cid]}"},
+               {"data": {"id": WS[cid], "type": "workspace", "attributes": {"name": CLIENTS[cid]},
                          "relationships": {"parent": {"data": {"id": PARENT, "type": "workspace"}}}}},
                f"workspace {WS[cid]}")
         create(f"/api/v1/entities/workspaces/{WS[cid]}/workspaceDataFilterSettings",

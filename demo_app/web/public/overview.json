@@ -125,7 +125,7 @@
   },
   {
    "id": "pc_insurance_brightwater",
-   "name": "P&C Insurance | Brightwater",
+   "name": "Brightwater",
    "isParent": false,
    "themeId": "pc_insurance_brightwater",
    "permissions": [
@@ -199,7 +199,7 @@
   },
   {
    "id": "pc_insurance_gulfstream",
-   "name": "P&C Insurance | Gulfstream Home",
+   "name": "Gulfstream Home",
    "isParent": false,
    "themeId": "pc_insurance_gulfstream",
    "permissions": [
@@ -269,7 +269,7 @@
   },
   {
    "id": "pc_insurance_harborview",
-   "name": "P&C Insurance | Harborview",
+   "name": "Harborview",
    "isParent": false,
    "themeId": "pc_insurance_harborview",
    "permissions": [
