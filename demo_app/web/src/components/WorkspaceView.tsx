@@ -190,7 +190,7 @@ function Report({ ws }: { ws: string }) {
     try {
       const r = await gd(persona.id, `/api/v1/actions/workspaces/${ws}/export/document`, {
         method: "POST",
-        body: JSON.stringify({ format: "PDF", fileName: products.find((p) => p.report === reportId)?.name ? "Business Performance Report" : "Report", documentId: reportId }),
+        body: JSON.stringify({ format: "PDF", fileName: products.find((p) => p.report === reportId)?.name ? "Carrier Performance Report" : "Report", documentId: reportId }),
       });
       for (let i = 0; i < 90; i++) {
         const res = await fetch(`/gd/api/v1/actions/workspaces/${ws}/export/document/${r.exportResult}`, {
@@ -222,7 +222,7 @@ function Report({ ws }: { ws: string }) {
               ))}
             </select>
           ) : (
-            <b>Business Performance report</b>
+            <b>Carrier Performance Report</b>
           )}{" "}
           <span className="muted small">· authored once in the Exzeo template, rendered in each carrier's theme, computed on {persona.name}'s data only</span>
         </div>

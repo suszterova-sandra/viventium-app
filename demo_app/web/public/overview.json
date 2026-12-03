@@ -1,16 +1,23 @@
 {
  "host": "https://sandrasuszterova.demo.cloud.gooddata.com",
  "parent": "pc_insurance",
- "reportId": "",
+ "reportId": "pc_insurance_business_report",
  "workspaces": [
   {
    "id": "pc_insurance",
-   "name": "P&C Insurance Analytics",
+   "name": "Insurance Analytics",
    "isParent": true,
    "themeId": "pc_insurance",
    "permissions": [
     {
      "name": "CREATE_AUTOMATION",
+     "assignee": {
+      "id": "pci_customer_success",
+      "type": "userGroup"
+     }
+    },
+    {
+     "name": "CREATE_DOCUMENT",
      "assignee": {
       "id": "pci_customer_success",
       "type": "userGroup"
@@ -62,6 +69,13 @@
     },
     {
      "name": "CREATE_AUTOMATION",
+     "assignee": {
+      "id": "pci_customer_success",
+      "type": "userGroup"
+     }
+    },
+    {
+     "name": "CREATE_DOCUMENT",
      "assignee": {
       "id": "pci_customer_success",
       "type": "userGroup"
@@ -131,6 +145,13 @@
    "permissions": [
     {
      "name": "CREATE_AUTOMATION",
+     "assignee": {
+      "id": "pci_client_brightwater",
+      "type": "userGroup"
+     }
+    },
+    {
+     "name": "CREATE_DOCUMENT",
      "assignee": {
       "id": "pci_client_brightwater",
       "type": "userGroup"
@@ -211,6 +232,13 @@
      }
     },
     {
+     "name": "CREATE_DOCUMENT",
+     "assignee": {
+      "id": "pci_client_gulfstream",
+      "type": "userGroup"
+     }
+    },
+    {
      "name": "CREATE_FILTER_VIEW",
      "assignee": {
       "id": "pci_client_gulfstream",
@@ -281,6 +309,13 @@
      }
     },
     {
+     "name": "CREATE_DOCUMENT",
+     "assignee": {
+      "id": "pci_client_harborview",
+      "type": "userGroup"
+     }
+    },
+    {
      "name": "CREATE_FILTER_VIEW",
      "assignee": {
       "id": "pci_client_harborview",
@@ -339,12 +374,12 @@
   }
  ],
  "themes": {
-  "pc_insurance_brightwater": {
-   "id": "pc_insurance_brightwater",
-   "name": "Brightwater",
+  "pc_insurance_harborview": {
+   "id": "pc_insurance_harborview",
+   "name": "Harborview",
    "palette": {
     "primary": {
-     "base": "#5B3E96",
+     "base": "#2C6E49",
      "contrast": "#FFFFFF"
     },
     "error": {
@@ -358,24 +393,24 @@
     },
     "complementary": {
      "c0": "#FFFFFF",
-     "c1": "#F5F3FA",
-     "c2": "#F5F3FA",
-     "c3": "#E0DBEC",
-     "c4": "#E0DBEC",
+     "c1": "#F3F7F4",
+     "c2": "#F3F7F4",
+     "c3": "#DAE5DD",
+     "c4": "#DAE5DD",
      "c5": "#9A98A8",
      "c6": "#6E6C80",
      "c7": "#4F4D63",
-     "c8": "#2E2152",
-     "c9": "#17102B"
+     "c8": "#1E3A2B",
+     "c9": "#0F1E16"
     }
    },
    "logo": null,
-   "cover": null,
-   "accent": "#F2B705",
+   "cover": "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1600&q=80&fm=jpg",
+   "accent": "#C9A227",
    "header": {
-    "backgroundColor": "#2E2152",
+    "backgroundColor": "#1E3A2B",
     "color": "#FFFFFF",
-    "activeColor": "#F2B705"
+    "activeColor": "#C9A227"
    }
   },
   "pc_insurance": {
@@ -409,7 +444,7 @@
     }
    },
    "logo": null,
-   "cover": null,
+   "cover": "https://images.unsplash.com/photo-1535498730771-e735b998cd64?w=1600&q=80&fm=jpg",
    "accent": "#4FD1C5",
    "header": {
     "backgroundColor": "#14324A",
@@ -448,7 +483,7 @@
     }
    },
    "logo": null,
-   "cover": null,
+   "cover": "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1600&q=80&fm=jpg",
    "accent": "#F28C28",
    "header": {
     "backgroundColor": "#17324F",
@@ -456,12 +491,12 @@
     "activeColor": "#F28C28"
    }
   },
-  "pc_insurance_harborview": {
-   "id": "pc_insurance_harborview",
-   "name": "Harborview",
+  "pc_insurance_brightwater": {
+   "id": "pc_insurance_brightwater",
+   "name": "Brightwater",
    "palette": {
     "primary": {
-     "base": "#2C6E49",
+     "base": "#5B3E96",
      "contrast": "#FFFFFF"
     },
     "error": {
@@ -475,24 +510,24 @@
     },
     "complementary": {
      "c0": "#FFFFFF",
-     "c1": "#F3F7F4",
-     "c2": "#F3F7F4",
-     "c3": "#DAE5DD",
-     "c4": "#DAE5DD",
+     "c1": "#F5F3FA",
+     "c2": "#F5F3FA",
+     "c3": "#E0DBEC",
+     "c4": "#E0DBEC",
      "c5": "#9A98A8",
      "c6": "#6E6C80",
      "c7": "#4F4D63",
-     "c8": "#1E3A2B",
-     "c9": "#0F1E16"
+     "c8": "#2E2152",
+     "c9": "#17102B"
     }
    },
    "logo": null,
-   "cover": null,
-   "accent": "#C9A227",
+   "cover": "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1600&q=80&fm=jpg",
+   "accent": "#F2B705",
    "header": {
-    "backgroundColor": "#1E3A2B",
+    "backgroundColor": "#2E2152",
     "color": "#FFFFFF",
-    "activeColor": "#C9A227"
+    "activeColor": "#F2B705"
    }
   }
  },
@@ -518,48 +553,17 @@
   "2e24dbaa-664c-49be-963c-01f1702196c5": "View Group",
   "a14ad9c0-3a14-49db-99f4-c94bfbc6e092": "test",
   "adminGroup": "admin",
-  "client_hearthside": "Client: HearthSide Home Care",
-  "client_littleoak": "Client: Little Oak Behavioral Health",
-  "client_maplehollow": "Client: Maple Hollow Senior Living",
-  "client_riverstone": "Client: Riverstone Health Partners",
-  "client_willowbend": "Client: Willowbend Home Health & Hospice",
-  "customer_a_group": "Customer A User Group",
-  "customer_b_group": "Customer B User Group",
-  "customer_c_group": "Customer C User Group",
   "db0d2a0a-61ab-4bae-b4c7-552eeeb34658": "test",
-  "dp_aca_compliance": "Data Product: ACA Compliance",
-  "dp_applicant_tracking": "Data Product: Applicant Tracking",
-  "dp_arcane_operations": "Data Product: Arcane Operations",
-  "dp_benefits": "Data Product: Benefits",
-  "dp_budget_and_pacing": "Data Product: Budget & Pacing",
-  "dp_crm_and_offline_sales": "Data Product: CRM & Offline Sales",
-  "dp_exclusion_monitoring": "Data Product: Exclusion Monitoring",
-  "dp_hr": "Data Product: HR",
-  "dp_lms": "Data Product: LMS",
-  "dp_measurement_and_incrementality": "Data Product: Measurement & Incrementality",
-  "dp_onboarding": "Data Product: Onboarding",
-  "dp_on_demand_pay": "Data Product: On-Demand Pay",
-  "dp_paid_media_performance": "Data Product: Paid Media Performance",
-  "dp_payroll": "Data Product: Payroll",
-  "dp_product_feed_and_shopping": "Data Product: Product Feed & Shopping",
-  "dp_scheduling": "Data Product: Scheduling",
-  "dp_social_creatives": "Data Product: Social Creatives",
-  "dp_time_attendance": "Data Product: Time & Attendance",
-  "dp_web_analytics_and_geo": "Data Product: Web Analytics & GEO",
   "e1797ea1-3b76-48ba-b7ee-011b6a5388eb": "Analyze Group",
-  "maplehollow_managers": "Maple Hollow \u00b7 Managers",
-  "maplehollow_staff": "Maple Hollow \u00b7 Staff",
   "pci_client_brightwater": "P&C \u00b7 Brightwater executives (client, view + AI)",
   "pci_client_gulfstream": "P&C \u00b7 Gulfstream Home executives (client, view + AI)",
   "pci_client_harborview": "P&C \u00b7 Harborview executives (client, view + AI)",
   "pci_customer_success": "P&C \u00b7 Customer Success & Account Managers",
-  "pci_data_team": "P&C \u00b7 Data & Analytics Team",
-  "willowbend_managers": "Willowbend \u00b7 Managers",
-  "willowbend_staff": "Willowbend \u00b7 Staff"
+  "pci_data_team": "P&C \u00b7 Data & Analytics Team"
  },
  "members": {
   "admin": [
-   "pci_data_team"
+   "adminGroup"
   ],
   "exz.csm": [
    "pci_customer_success"
@@ -625,8 +629,7 @@
    ],
    "availableToAll": false,
    "groups": [
-    "adminGroup",
-    "dp_paid_media_performance"
+    "adminGroup"
    ],
    "conference": false
   },
@@ -644,8 +647,7 @@
    ],
    "availableToAll": false,
    "groups": [
-    "adminGroup",
-    "dp_budget_and_pacing"
+    "adminGroup"
    ],
    "conference": false
   },
@@ -663,8 +665,7 @@
    ],
    "availableToAll": false,
    "groups": [
-    "adminGroup",
-    "dp_paid_media_performance"
+    "adminGroup"
    ],
    "conference": false
   },
@@ -760,8 +761,7 @@
    ],
    "availableToAll": false,
    "groups": [
-    "adminGroup",
-    "dp_aca_compliance"
+    "adminGroup"
    ],
    "conference": false
   },
@@ -779,8 +779,7 @@
    ],
    "availableToAll": false,
    "groups": [
-    "adminGroup",
-    "client_riverstone"
+    "adminGroup"
    ],
    "conference": false
   },
@@ -797,8 +796,7 @@
    ],
    "availableToAll": false,
    "groups": [
-    "adminGroup",
-    "client_riverstone"
+    "adminGroup"
    ],
    "conference": false
   }

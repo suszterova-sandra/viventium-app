@@ -83,8 +83,8 @@ export function usePermissions(persona: PersonaId, ws: string | undefined) {
 }
 
 /** AI Publisher reports are readable only with CREATE_DOCUMENT (or MANAGE) on the workspace. */
-// no AI Publisher report in the Exzeo demo yet: the AI Report tab stays hidden
-export const canReadReports = (_perms: string[] | null) => false;
+// the persona groups get CREATE_DOCUMENT in gooddata/personas.py
+export const canReadReports = (perms: string[] | null) => !!perms && (perms.includes("CREATE_DOCUMENT") || perms.includes("MANAGE"));
 
 export const canCreateContent = (perms: string[] | null) => !!perms && (perms.includes("ANALYZE") || perms.includes("MANAGE"));
 

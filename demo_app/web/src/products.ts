@@ -1,7 +1,7 @@
 /**
  * Exzeo's standard content as the app uses it: the dashboards every carrier inherits from the Exzeo template (pc_insurance),
  * their headline KPIs and the visualizations a number opens (analytics/dashboards, analytics/visualisations).
- * One AI Publisher report (business_performance_report) covers all of them.
+ * One AI Publisher report (pc_insurance_business_report, "Carrier Performance Report") covers all of them.
  */
 export type Format = "money" | "count" | "pct" | "num";
 
@@ -27,7 +27,7 @@ export interface Product {
   byCountry: { viz: string; title: string };
 }
 
-export const REPORT_ID = ""; // no AI Publisher report in this demo
+export const REPORT_ID = "pc_insurance_business_report"; // Carrier Performance Report (gooddata/build_report.py)
 
 const k = (metric: string, label: string, format: Format, goodWhenUp: boolean, viz: string): ProductKpi => ({ metric, label, format, goodWhenUp, viz });
 

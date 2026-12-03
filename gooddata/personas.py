@@ -32,14 +32,15 @@ DATA_SOURCE = "pc-insurance-motherduck"
 CARRIERS = {"gulfstream": "Gulfstream Home", "brightwater": "Brightwater", "harborview": "Harborview"}
 JSONAPI = "application/vnd.gooddata.api+json"
 
-VIEW_AI = ["VIEW", "EXPORT_PDF", "CREATE_FILTER_VIEW", "CREATE_AUTOMATION", "USE_AI_ASSISTANT"]
-ANALYZE_AI = ["ANALYZE", "EXPORT", "CREATE_FILTER_VIEW", "CREATE_AUTOMATION", "USE_AI_ASSISTANT"]
+# CREATE_DOCUMENT: GoodData shows AI Publisher reports (documents) only to users who hold it
+VIEW_AI = ["VIEW", "EXPORT_PDF", "CREATE_FILTER_VIEW", "CREATE_AUTOMATION", "USE_AI_ASSISTANT", "CREATE_DOCUMENT"]
+ANALYZE_AI = ["ANALYZE", "EXPORT", "CREATE_FILTER_VIEW", "CREATE_AUTOMATION", "USE_AI_ASSISTANT", "CREATE_DOCUMENT"]
 
 # group id -> (name, {workspace: (permissions, hierarchyPermissions)}, data source permission)
 GROUPS = {
     "pci_customer_success": ("P&C · Customer Success & Account Managers",
                              {PARENT: (["VIEW", "EXPORT", "CREATE_FILTER_VIEW", "CREATE_AUTOMATION",
-                                        "USE_AI_ASSISTANT"], ANALYZE_AI)}, None),
+                                        "USE_AI_ASSISTANT", "CREATE_DOCUMENT"], ANALYZE_AI)}, None),
     "pci_data_team": ("P&C · Data & Analytics Team",
                       {PARENT: (["MANAGE"], ["MANAGE"])}, "MANAGE"),
 }

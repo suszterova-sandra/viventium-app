@@ -32,7 +32,7 @@ STATIC = HERE / "web" / "dist"  # React build (npm run build); in dev, Vite serv
 HOST = "sandrasuszterova.demo.cloud.gooddata.com"
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
 PARENT_WS = "pc_insurance"  # P&C Insurance Analytics (Exzeo template)
-REPORT_ID = ""  # no AI Publisher report in this demo
+REPORT_ID = "pc_insurance_business_report"  # Carrier Performance Report (gooddata/build_report.py)
 
 
 def _env():
