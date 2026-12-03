@@ -123,6 +123,15 @@ def add_user(uid, persona):
     print(f"  {uid} -> {gid}")
 
 
+def share_dashboards():
+    """Dashboards deployed by the admin are private to the admin until shared: share every parent dashboard with
+    all workspace users (VIEW), so the CSM and the carrier users see them in every carrier workspace."""
+    status, resp = call("GET", f"/api/v1/entities/workspaces/{PARENT}/analyticalDashboards?size=100")
+    for d in (resp or {}).get("data", []):
+        ok(*call("POST", f"/api/v1/actions/workspaces/{PARENT}/analyticalDashboards/{d['id']}/managePermissions",
+                 [{"assigneeRule": {"type": "allWorkspaceUsers"}, "permissions": ["VIEW"]}]), f"share {d['id']}")
+
+
 def show():
     s, r = call("GET", "/api/v1/entities/users?include=userGroups&size=200")
     ok(s, r, "users")
@@ -147,6 +156,7 @@ def main():
     ensure_groups()
     apply_workspace_permissions()
     apply_data_source_permissions()
+    share_dashboards()
 
 
 if __name__ == "__main__":
