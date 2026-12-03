@@ -118,10 +118,16 @@ VISUALS = [
 ]
 
 
+# widget titles: an empty widget title hides the visualization's own title on the dashboard
+TITLES = {vid: v["title"] for vid, v in VISUALS}
+TITLES.update({"k_penalties": "SLA Penalties", "svc_calls_anom": "Calls by Month — Anomaly Detection",
+               "exec_pif_forecast": "Policies In Force — Trend & Forecast"})  # inherited from the parent
+
+
 def widget(vid, w, h, date=True, title=None):
     wd = {"type": "insight", "localIdentifier": f"w_{vid}",
           "insight": {"identifier": {"type": "visualizationObject", "id": vid}},
-          "title": title or "", "description": "", "ignoreDashboardFilters": [], "drills": [], "properties": {},
+          "title": title or TITLES[vid], "description": "", "ignoreDashboardFilters": [], "drills": [], "properties": {},
           "configuration": {"hideTitle": False, "description": {"includeMetrics": False, "source": "insight",
                                                                 "visible": True}}}
     if date:
